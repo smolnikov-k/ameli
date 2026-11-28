@@ -29,8 +29,7 @@ llama-server \
 ## Лицензия и атрибуция
 
 - Лицензия: `Apache-2.0` (см. [LICENSE](LICENSE) и [NOTICE](NOTICE)).
-- Базовые модели: `Qwen/Qwen3.5-{2B,4B,9B,27B}` (`Apache-2.0`).
 
 ---
 
-**Ameli** is a Russian-first multimodal agentic GGUF model family (`2B`, `4B`, `9B`, `27B`) based on `Qwen/Qwen3.5` (`Apache-2.0`), shipped with `BF16` vision `mmproj` projectors and embedded Native MTP (`mtp.layers.0`, `15` tensors) for local execution.
+**Ameli** is a Russian-first multimodal agentic GGUF model family (`2B`, `4B`, `9B`, `27B`) (`Apache-2.0`), shipped with `BF16` vision `mmproj` projectors and embedded Native MTP (`mtp.layers.0`, `15` tensors) for local execution.
