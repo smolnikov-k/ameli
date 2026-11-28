@@ -1,0 +1,17 @@
+Ameli v0.6-flagship (2B / 4B / 9B / 27B)
+Copyright 2026 Kirill Smolnikov / CapyAgent
+
+Fine-tuned derivatives of Qwen/Qwen3.5-{2B,4B,9B,27B} (Apache License 2.0).
+
+Open datasets used in commercial-permissive training mixes:
+- nvidia/Nemotron-Agentic-v1 (CC-BY-4.0 / Apache-2.0)
+- nvidia/Nemotron-SFT-Agentic-v2 (CC-BY-4.0 / Apache-2.0 / MIT)
+- nvidia/Nemotron-RL-Agentic-Indirect-Prompt-Injection-v1 (CC-BY-4.0)
+- nvidia/Nemotron-RL-Agentic-Function-Calling-Pivot-v1 (CC-BY-4.0)
+- nvidia/When2Call (CC-BY-4.0)
+- NousResearch/hermes-function-calling-v1 (Apache-2.0)
+- argilla/apigen-function-calling (Apache-2.0)
+- voxozi/agentforge-multiturn-toolcall (Apache-2.0)
+- Agent-Ark/Toucan-1.5M (Apache-2.0)
+- Vikhrmodels/reasoning-0.01-ru (Apache-2.0)
+- t-tech/T-Wix, t-tech/T-math, Den4ikAI/russian_code_qa, yandex/en-ru-eval-apache2 (Apache-2.0 / ODC-By)
