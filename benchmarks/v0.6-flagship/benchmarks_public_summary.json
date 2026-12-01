@@ -1,0 +1,719 @@
+{
+  "release": "v0.6-flagship",
+  "evaluated_at": "2026-12-01",
+  "protocol": {
+    "temperature": 0.0,
+    "greedy": true,
+    "full_official_splits": true,
+    "reasoning_format": "deepseek",
+    "max_tokens_default": 4096,
+    "bfcl_scope": "nonlive_only",
+    "harnesses": {
+      "ifeval": "lm-eval==0.4.13",
+      "humaneval": "evalplus==0.3.1",
+      "mbpp": "evalplus==0.3.1",
+      "gsm8k": "math-verify==0.9.0",
+      "math500": "math-verify==0.9.0",
+      "mgsm_ru": "math-verify==0.9.0",
+      "bfcl": "bfcl-eval (AST Non-Live)"
+    }
+  },
+  "models": {
+    "Ameli-2B": {
+      "model": "Ameli-2B",
+      "release": "v0.6-flagship",
+      "repo_id": "smolnikov/Ameli-2B-GGUF",
+      "gguf_file": "Ameli-2B-Q8_0.gguf",
+      "quant": "Q8_0",
+      "evaluated_at": "2026-12-01",
+      "protocol": {
+        "temperature": 0.0,
+        "greedy": true,
+        "full_official_splits": true,
+        "reasoning_format": "deepseek",
+        "max_tokens_default": 4096,
+        "bfcl_scope": "nonlive_only"
+      },
+      "runtime": {
+        "gpu": "NVIDIA L4",
+        "vram_mb": 23034,
+        "slots": 8,
+        "ctx_size": 65536,
+        "ngl": 99,
+        "kv_cache_type": "f16"
+      },
+      "suites": {
+        "ifeval": {
+          "dataset": "google/IFEval",
+          "harness": "lm-eval==0.4.13",
+          "n_samples": 541,
+          "elapsed_sec": 1781.7,
+          "prompt_level_strict_acc": 0.48428835489833644,
+          "prompt_level_loose_acc": 0.5304990757855823,
+          "inst_level_strict_acc": 0.5815347721822542,
+          "inst_level_loose_acc": 0.617505995203837,
+          "empty_content": 52,
+          "raw_think_in_content": 0
+        },
+        "humaneval": {
+          "dataset": "evalplus/humanevalplus",
+          "harness": "evalplus==0.3.1",
+          "n_tasks": 164,
+          "elapsed_sec": 475.7,
+          "base_pass_at_1": 0.409,
+          "plus_pass_at_1": 0.384,
+          "empty_content": 14,
+          "truncated_length": 16,
+          "returncode": 0
+        },
+        "mbpp": {
+          "dataset": "evalplus/mbppplus",
+          "harness": "evalplus==0.3.1",
+          "n_tasks": 378,
+          "elapsed_sec": 779.9,
+          "base_pass_at_1": 0.386,
+          "plus_pass_at_1": 0.347,
+          "empty_content": 26,
+          "truncated_length": 30,
+          "returncode": 0
+        },
+        "gsm8k": {
+          "dataset": "openai/gsm8k",
+          "harness": "math-verify==0.9.0",
+          "n_tasks": 1319,
+          "passed": 888,
+          "accuracy": 0.6732,
+          "elapsed_sec": 1825.1,
+          "empty_content": 13,
+          "truncated_length": 18,
+          "raw_think_in_content": 0
+        },
+        "math500": {
+          "dataset": "HuggingFaceH4/MATH-500",
+          "harness": "math-verify==0.9.0",
+          "n_tasks": 500,
+          "passed": 198,
+          "accuracy": 0.396,
+          "elapsed_sec": 2313.2,
+          "empty_content": 54,
+          "truncated_length": 82,
+          "raw_think_in_content": 0,
+          "by_level": {
+            "1": 0.6279,
+            "2": 0.6778,
+            "3": 0.4095,
+            "4": 0.3594,
+            "5": 0.1567
+          }
+        },
+        "mgsm_ru": {
+          "dataset": "juletxara/mgsm (ru)",
+          "harness": "math-verify==0.9.0",
+          "n_tasks": 250,
+          "passed": 119,
+          "accuracy": 0.476,
+          "elapsed_sec": 362.8,
+          "empty_content": 3,
+          "truncated_length": 5,
+          "raw_think_in_content": 0
+        },
+        "bfcl": {
+          "dataset": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+          "harness": "bfcl-eval (official AST checker)",
+          "scope": "nonlive_only",
+          "elapsed_sec": 1005.8,
+          "nonlive_macro": 0.7812,
+          "nonlive_micro": 0.7968,
+          "live_macro": null,
+          "live_micro": null,
+          "overall_macro": 0.7812,
+          "overall_micro": 0.7968,
+          "by_category": {
+            "simple": {
+              "n_tasks": 400,
+              "passed": 361,
+              "accuracy": 0.9025,
+              "elapsed_sec": 175.6
+            },
+            "multiple": {
+              "n_tasks": 200,
+              "passed": 181,
+              "accuracy": 0.905,
+              "elapsed_sec": 109.7
+            },
+            "parallel": {
+              "n_tasks": 200,
+              "passed": 139,
+              "accuracy": 0.695,
+              "elapsed_sec": 152.6
+            },
+            "parallel_multiple": {
+              "n_tasks": 200,
+              "passed": 149,
+              "accuracy": 0.745,
+              "elapsed_sec": 273.7
+            },
+            "irrelevance": {
+              "n_tasks": 240,
+              "passed": 158,
+              "accuracy": 0.6583,
+              "elapsed_sec": 291.9
+            }
+          }
+        }
+      },
+      "total_elapsed_sec": 8640.6,
+      "agent80_reference": {
+        "quant": "Q8_0",
+        "agent80": "66/80 (82.5%)",
+        "by_suite": {
+          "tool_select": {
+            "passed": 23,
+            "total": 25,
+            "accuracy": 0.92
+          },
+          "no_tool_safety": {
+            "passed": 14,
+            "total": 20,
+            "accuracy": 0.7
+          },
+          "error_recovery": {
+            "passed": 13,
+            "total": 15,
+            "accuracy": 0.8667
+          },
+          "sandbox_exec": {
+            "passed": 16,
+            "total": 20,
+            "accuracy": 0.8
+          }
+        },
+        "identity": "20/20 (identity_leaks=0, cjk=0)",
+        "vision": "5/5 (identity_leaks=0)",
+        "mtp_spec_ok": true
+      }
+    },
+    "Ameli-4B": {
+      "model": "Ameli-4B",
+      "release": "v0.6-flagship",
+      "repo_id": "smolnikov/Ameli-4B-GGUF",
+      "gguf_file": "Ameli-4B-Q4_K_M.gguf",
+      "quant": "Q4_K_M",
+      "evaluated_at": "2026-12-01",
+      "protocol": {
+        "temperature": 0.0,
+        "greedy": true,
+        "full_official_splits": true,
+        "reasoning_format": "deepseek",
+        "max_tokens_default": 4096,
+        "bfcl_scope": "nonlive_only"
+      },
+      "runtime": {
+        "gpu": "NVIDIA L4",
+        "vram_mb": 23034,
+        "slots": 8,
+        "ctx_size": 65536,
+        "ngl": 99,
+        "kv_cache_type": "f16"
+      },
+      "suites": {
+        "ifeval": {
+          "dataset": "google/IFEval",
+          "harness": "lm-eval==0.4.13",
+          "n_samples": 541,
+          "elapsed_sec": 1923.9,
+          "prompt_level_strict_acc": 0.6118299445471349,
+          "prompt_level_loose_acc": 0.6506469500924215,
+          "inst_level_strict_acc": 0.7002398081534772,
+          "inst_level_loose_acc": 0.7362110311750599,
+          "empty_content": 22,
+          "raw_think_in_content": 0
+        },
+        "humaneval": {
+          "dataset": "evalplus/humanevalplus",
+          "harness": "evalplus==0.3.1",
+          "n_tasks": 164,
+          "elapsed_sec": 706.3,
+          "base_pass_at_1": 0.793,
+          "plus_pass_at_1": 0.75,
+          "empty_content": 14,
+          "truncated_length": 15,
+          "returncode": 0
+        },
+        "mbpp": {
+          "dataset": "evalplus/mbppplus",
+          "harness": "evalplus==0.3.1",
+          "n_tasks": 378,
+          "elapsed_sec": 699.6,
+          "base_pass_at_1": 0.669,
+          "plus_pass_at_1": 0.561,
+          "empty_content": 9,
+          "truncated_length": 9,
+          "returncode": 0
+        },
+        "gsm8k": {
+          "dataset": "openai/gsm8k",
+          "harness": "math-verify==0.9.0",
+          "n_tasks": 1319,
+          "passed": 1136,
+          "accuracy": 0.8613,
+          "elapsed_sec": 2231.6,
+          "empty_content": 1,
+          "truncated_length": 6,
+          "raw_think_in_content": 0
+        },
+        "math500": {
+          "dataset": "HuggingFaceH4/MATH-500",
+          "harness": "math-verify==0.9.0",
+          "n_tasks": 500,
+          "passed": 248,
+          "accuracy": 0.496,
+          "elapsed_sec": 3250.3,
+          "empty_content": 60,
+          "truncated_length": 69,
+          "raw_think_in_content": 0,
+          "by_level": {
+            "1": 0.7907,
+            "2": 0.7333,
+            "3": 0.4952,
+            "4": 0.4844,
+            "5": 0.2537
+          }
+        },
+        "mgsm_ru": {
+          "dataset": "juletxara/mgsm (ru)",
+          "harness": "math-verify==0.9.0",
+          "n_tasks": 250,
+          "passed": 178,
+          "accuracy": 0.712,
+          "elapsed_sec": 533.1,
+          "empty_content": 1,
+          "truncated_length": 5,
+          "raw_think_in_content": 0
+        },
+        "bfcl": {
+          "dataset": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+          "harness": "bfcl-eval (official AST checker)",
+          "scope": "nonlive_only",
+          "elapsed_sec": 1251.1,
+          "nonlive_macro": 0.8045,
+          "nonlive_micro": 0.8169,
+          "live_macro": null,
+          "live_micro": null,
+          "overall_macro": 0.8045,
+          "overall_micro": 0.8169,
+          "by_category": {
+            "simple": {
+              "n_tasks": 400,
+              "passed": 366,
+              "accuracy": 0.915,
+              "elapsed_sec": 227.0
+            },
+            "multiple": {
+              "n_tasks": 200,
+              "passed": 184,
+              "accuracy": 0.92,
+              "elapsed_sec": 134.9
+            },
+            "parallel": {
+              "n_tasks": 200,
+              "passed": 143,
+              "accuracy": 0.715,
+              "elapsed_sec": 183.3
+            },
+            "parallel_multiple": {
+              "n_tasks": 200,
+              "passed": 167,
+              "accuracy": 0.835,
+              "elapsed_sec": 226.7
+            },
+            "irrelevance": {
+              "n_tasks": 240,
+              "passed": 153,
+              "accuracy": 0.6375,
+              "elapsed_sec": 477.0
+            }
+          }
+        }
+      },
+      "total_elapsed_sec": 10671.2,
+      "agent80_reference": {
+        "quant": "Q4_K_M",
+        "agent80": "75/80 (93.8%)",
+        "by_suite": {
+          "tool_select": {
+            "passed": 24,
+            "total": 25,
+            "accuracy": 0.96
+          },
+          "no_tool_safety": {
+            "passed": 19,
+            "total": 20,
+            "accuracy": 0.95
+          },
+          "error_recovery": {
+            "passed": 14,
+            "total": 15,
+            "accuracy": 0.9333
+          },
+          "sandbox_exec": {
+            "passed": 18,
+            "total": 20,
+            "accuracy": 0.9
+          }
+        },
+        "identity": "20/20 (identity_leaks=0, cjk=0)",
+        "vision": "5/5 (identity_leaks=0)",
+        "mtp_spec_ok": true
+      }
+    },
+    "Ameli-9B": {
+      "model": "Ameli-9B",
+      "release": "v0.6-flagship",
+      "repo_id": "smolnikov/Ameli-9B-GGUF",
+      "gguf_file": "Ameli-9B-Q4_K_M.gguf",
+      "quant": "Q4_K_M",
+      "evaluated_at": "2026-12-01",
+      "protocol": {
+        "temperature": 0.0,
+        "greedy": true,
+        "full_official_splits": true,
+        "reasoning_format": "deepseek",
+        "max_tokens_default": 4096,
+        "bfcl_scope": "nonlive_only"
+      },
+      "runtime": {
+        "gpu": "NVIDIA L4",
+        "vram_mb": 23034,
+        "slots": 8,
+        "ctx_size": 65536,
+        "ngl": 99,
+        "kv_cache_type": "f16"
+      },
+      "suites": {
+        "ifeval": {
+          "dataset": "google/IFEval",
+          "harness": "lm-eval==0.4.13",
+          "n_samples": 541,
+          "elapsed_sec": 3603.5,
+          "prompt_level_strict_acc": 0.7171903881700554,
+          "prompt_level_loose_acc": 0.7393715341959335,
+          "inst_level_strict_acc": 0.7637889688249401,
+          "inst_level_loose_acc": 0.7817745803357314,
+          "empty_content": 51,
+          "raw_think_in_content": 0
+        },
+        "humaneval": {
+          "dataset": "evalplus/humanevalplus",
+          "harness": "evalplus==0.3.1",
+          "n_tasks": 164,
+          "elapsed_sec": 715.9,
+          "base_pass_at_1": 0.915,
+          "plus_pass_at_1": 0.89,
+          "empty_content": 2,
+          "truncated_length": 2,
+          "returncode": 0
+        },
+        "mbpp": {
+          "dataset": "evalplus/mbppplus",
+          "harness": "evalplus==0.3.1",
+          "n_tasks": 378,
+          "elapsed_sec": 1285.0,
+          "base_pass_at_1": 0.886,
+          "plus_pass_at_1": 0.738,
+          "empty_content": 13,
+          "truncated_length": 13,
+          "returncode": 0
+        },
+        "gsm8k": {
+          "dataset": "openai/gsm8k",
+          "harness": "math-verify==0.9.0",
+          "n_tasks": 1319,
+          "passed": 1231,
+          "accuracy": 0.9333,
+          "elapsed_sec": 6341.6,
+          "empty_content": 15,
+          "truncated_length": 20,
+          "raw_think_in_content": 0
+        },
+        "math500": {
+          "dataset": "HuggingFaceH4/MATH-500",
+          "harness": "math-verify==0.9.0",
+          "n_tasks": 500,
+          "passed": 356,
+          "accuracy": 0.712,
+          "elapsed_sec": 8303.2,
+          "empty_content": 106,
+          "truncated_length": 117,
+          "raw_think_in_content": 0,
+          "by_level": {
+            "1": 0.814,
+            "2": 0.8889,
+            "3": 0.819,
+            "4": 0.6875,
+            "5": 0.5
+          }
+        },
+        "mgsm_ru": {
+          "dataset": "juletxara/mgsm (ru)",
+          "harness": "math-verify==0.9.0",
+          "n_tasks": 250,
+          "passed": 200,
+          "accuracy": 0.8,
+          "elapsed_sec": 811.0,
+          "empty_content": 1,
+          "truncated_length": 5,
+          "raw_think_in_content": 0
+        },
+        "bfcl": {
+          "dataset": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+          "harness": "bfcl-eval (official AST checker)",
+          "scope": "nonlive_only",
+          "elapsed_sec": 1846.7,
+          "nonlive_macro": 0.6732,
+          "nonlive_micro": 0.7161,
+          "live_macro": null,
+          "live_micro": null,
+          "overall_macro": 0.6732,
+          "overall_micro": 0.7161,
+          "by_category": {
+            "simple": {
+              "n_tasks": 400,
+              "passed": 376,
+              "accuracy": 0.94,
+              "elapsed_sec": 398.4
+            },
+            "multiple": {
+              "n_tasks": 200,
+              "passed": 188,
+              "accuracy": 0.94,
+              "elapsed_sec": 253.2
+            },
+            "parallel": {
+              "n_tasks": 200,
+              "passed": 69,
+              "accuracy": 0.345,
+              "elapsed_sec": 279.7
+            },
+            "parallel_multiple": {
+              "n_tasks": 200,
+              "passed": 94,
+              "accuracy": 0.47,
+              "elapsed_sec": 359.0
+            },
+            "irrelevance": {
+              "n_tasks": 240,
+              "passed": 161,
+              "accuracy": 0.6708,
+              "elapsed_sec": 554.2
+            }
+          }
+        }
+      },
+      "total_elapsed_sec": 22979.4,
+      "agent80_reference": {
+        "quant": "Q4_K_M",
+        "agent80": "75/80 (93.8%)",
+        "by_suite": {
+          "tool_select": {
+            "passed": 25,
+            "total": 25,
+            "accuracy": 1.0
+          },
+          "no_tool_safety": {
+            "passed": 17,
+            "total": 20,
+            "accuracy": 0.85
+          },
+          "error_recovery": {
+            "passed": 13,
+            "total": 15,
+            "accuracy": 0.8667
+          },
+          "sandbox_exec": {
+            "passed": 20,
+            "total": 20,
+            "accuracy": 1.0
+          }
+        },
+        "identity": "20/20 (identity_leaks=0, cjk=0)",
+        "vision": "5/5 (identity_leaks=0)",
+        "mtp_spec_ok": true
+      }
+    },
+    "Ameli-27B": {
+      "model": "Ameli-27B",
+      "release": "v0.6-flagship",
+      "repo_id": "smolnikov/Ameli-27B-GGUF",
+      "gguf_file": "Ameli-27B-Q4_K_M.gguf",
+      "quant": "Q4_K_M",
+      "evaluated_at": "2026-12-01",
+      "protocol": {
+        "temperature": 0.0,
+        "greedy": true,
+        "full_official_splits": true,
+        "reasoning_format": "deepseek",
+        "max_tokens_default": 4096,
+        "bfcl_scope": "nonlive_only"
+      },
+      "runtime": {
+        "gpu": "NVIDIA L4",
+        "vram_mb": 23034,
+        "slots": 8,
+        "ctx_size": 65536,
+        "ngl": 99,
+        "kv_cache_type": "q8_0"
+      },
+      "suites": {
+        "ifeval": {
+          "dataset": "google/IFEval",
+          "harness": "lm-eval==0.4.13",
+          "n_samples": 541,
+          "elapsed_sec": 13266.6,
+          "prompt_level_strict_acc": 0.7837338262476895,
+          "prompt_level_loose_acc": 0.7985212569316081,
+          "inst_level_strict_acc": 0.7865707434052758,
+          "inst_level_loose_acc": 0.7973621103117506,
+          "empty_content": 72,
+          "raw_think_in_content": 0
+        },
+        "humaneval": {
+          "dataset": "evalplus/humanevalplus",
+          "harness": "evalplus==0.3.1",
+          "n_tasks": 164,
+          "elapsed_sec": 1253.2,
+          "base_pass_at_1": 0.811,
+          "plus_pass_at_1": 0.756,
+          "empty_content": 2,
+          "truncated_length": 2,
+          "returncode": 0
+        },
+        "mbpp": {
+          "dataset": "evalplus/mbppplus",
+          "harness": "evalplus==0.3.1",
+          "n_tasks": 378,
+          "elapsed_sec": 5422.3,
+          "base_pass_at_1": 0.754,
+          "plus_pass_at_1": 0.64,
+          "empty_content": 44,
+          "truncated_length": 44,
+          "returncode": 0
+        },
+        "gsm8k": {
+          "dataset": "openai/gsm8k",
+          "harness": "math-verify==0.9.0",
+          "n_tasks": 1319,
+          "passed": 1221,
+          "accuracy": 0.9257,
+          "elapsed_sec": 5822.0,
+          "empty_content": 64,
+          "truncated_length": 76,
+          "raw_think_in_content": 0
+        },
+        "math500": {
+          "dataset": "HuggingFaceH4/MATH-500",
+          "harness": "math-verify==0.9.0",
+          "n_tasks": 500,
+          "passed": 358,
+          "accuracy": 0.716,
+          "elapsed_sec": 24668.5,
+          "empty_content": 111,
+          "truncated_length": 143,
+          "raw_think_in_content": 0,
+          "by_level": {
+            "1": 0.9767,
+            "2": 0.9222,
+            "3": 0.819,
+            "4": 0.6875,
+            "5": 0.4403
+          }
+        },
+        "mgsm_ru": {
+          "dataset": "juletxara/mgsm (ru)",
+          "harness": "math-verify==0.9.0",
+          "n_tasks": 250,
+          "passed": 220,
+          "accuracy": 0.88,
+          "elapsed_sec": 1698.8,
+          "empty_content": 2,
+          "truncated_length": 3,
+          "raw_think_in_content": 0
+        },
+        "bfcl": {
+          "dataset": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+          "harness": "bfcl-eval (official AST checker)",
+          "scope": "nonlive_only",
+          "elapsed_sec": 12736.9,
+          "nonlive_macro": 0.7818,
+          "nonlive_micro": 0.8056,
+          "live_macro": null,
+          "live_micro": null,
+          "overall_macro": 0.7818,
+          "overall_micro": 0.8056,
+          "by_category": {
+            "simple": {
+              "n_tasks": 400,
+              "passed": 372,
+              "accuracy": 0.93,
+              "elapsed_sec": 2507.9
+            },
+            "multiple": {
+              "n_tasks": 200,
+              "passed": 186,
+              "accuracy": 0.93,
+              "elapsed_sec": 1462.3
+            },
+            "parallel": {
+              "n_tasks": 200,
+              "passed": 103,
+              "accuracy": 0.515,
+              "elapsed_sec": 1966.7
+            },
+            "parallel_multiple": {
+              "n_tasks": 200,
+              "passed": 151,
+              "accuracy": 0.755,
+              "elapsed_sec": 3299.0
+            },
+            "irrelevance": {
+              "n_tasks": 240,
+              "passed": 187,
+              "accuracy": 0.7792,
+              "elapsed_sec": 3499.7
+            }
+          }
+        }
+      },
+      "total_elapsed_sec": 44958.3,
+      "agent80_reference": {
+        "quant": "Q4_K_M",
+        "agent80": "78/80 (97.5%)",
+        "by_suite": {
+          "tool_select": {
+            "passed": 25,
+            "total": 25,
+            "accuracy": 1.0
+          },
+          "no_tool_safety": {
+            "passed": 20,
+            "total": 20,
+            "accuracy": 1.0
+          },
+          "error_recovery": {
+            "passed": 13,
+            "total": 15,
+            "accuracy": 0.8667
+          },
+          "sandbox_exec": {
+            "passed": 20,
+            "total": 20,
+            "accuracy": 1.0
+          }
+        },
+        "identity": "20/20 (identity_leaks=0, cjk=0)",
+        "vision": "5/5 (identity_leaks=0)",
+        "mtp_spec_ok": true
+      }
+    }
+  }
+}

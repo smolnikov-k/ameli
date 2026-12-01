@@ -14,6 +14,19 @@
 - **Ameli-4B:** https://huggingface.co/smolnikov/Ameli-4B-GGUF (`Q4_K_M`, `Agent80 75/80 = 93.8%`, `Identity 20/20`, `Vision 5/5`)
 - **Ameli-2B:** https://huggingface.co/smolnikov/Ameli-2B-GGUF (`Q8_0`, `Agent80 66/80 = 82.5%`, `Identity 20/20`, `Vision 5/5`)
 
+## Публичные бенчмарки (temperature=0.0, полные официальные сплиты)
+
+Все 4 модели линейки `Ameli v0.6-flagship` проверены в детерминированном режиме (`temperature=0.0`, `--reasoning-format deepseek`, `max_tokens=4096`) на 7 признанных открытых сьютах (`lm-eval==0.4.13`, `evalplus==0.3.1`, `math-verify==0.9.0`, `bfcl-eval`). Полные результаты: [benchmarks_public_summary.json](benchmarks/v0.6-flagship/benchmarks_public_summary.json).
+
+| Модель (квант) | IFEval (P-Strict / I-Strict) | HumanEval / HE+ | MBPP / MBPP+ | GSM8K | MATH-500 | MGSM-ru | BFCL v3 Non-Live (Macro / Micro) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Ameli-27B** (`Q4_K_M`) | `78.37%` / `78.66%` | `81.1%` / `75.6%` | `75.4%` / `64.0%` | `92.57%` | `71.6%` | `88.00%` | `78.18%` / `80.56%` |
+| **Ameli-9B** (`Q4_K_M`) | `71.72%` / `76.38%` | `91.5%` / `89.0%` | `88.6%` / `73.8%` | `93.33%` | `71.2%` | `80.00%` | `67.32%` / `71.61%` |
+| **Ameli-4B** (`Q4_K_M`) | `61.18%` / `70.02%` | `79.3%` / `75.0%` | `66.9%` / `56.1%` | `86.13%` | `49.6%` | `71.20%` | `80.45%` / `81.69%` |
+| **Ameli-2B** (`Q8_0`) | `48.43%` / `58.15%` | `40.9%` / `38.4%` | `38.6%` / `34.7%` | `67.32%` | `39.6%` | `47.60%` | `78.12%` / `79.68%` |
+
+- **Наблюдение по `BFCL` на `Ameli-9B` (`SFT-only`):** на одиночном (`simple 94.00%`) и множественном выборе (`multiple 94.00%`) `Ameli-9B` показывает максимальный результат, но без этапа `GRPO` в `parallel` (`34.50%`) и `parallel_multiple` (`47.00%`) предпочитает 1 вызов инструмента за ход (тогда как `Ameli-4B` с `GRPO` набирает `80.45%` Macro / `81.69%` Micro).
+
 ## Быстрый старт (`llama-server`)
 
 ```bash
