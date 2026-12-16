@@ -1,4 +1,4 @@
-# Ameli (`v1.1` Qwen4 MoE, `v1.0` Omni-E4B, `v0.9` MoE, `v0.8` Flagship & `v0.7` Edge/Mobile)
+# Ameli (`v1.1 / v1.4-soup` Qwen4 MoE, `v1.0` Omni-E4B, `v0.9` MoE, `v0.8` Flagship & `v0.7` Edge/Mobile)
 
 > Коллекция всей линейки Ameli (`2B / 4B / E4B Omni / 9B / 27B / 35B-A3B MoE / Qwen4-35B-A3B MoE`): [Ameli - Russian Multimodal Agentic Models](https://huggingface.co/collections/smolnikov/ameli-russian-multimodal-agentic-models-6b16ce3c5dc8a72960567fc1) | Хаб: [smolnikov/ameli](https://huggingface.co/smolnikov/ameli)
 
@@ -13,7 +13,8 @@
 
 | Модель | Версия | Репозиторий HF | Основной квант | Агентный тест `Agent80` | Подробнее (`ts / nt / er / sb`) | Идентичность / Vision | Скорость / Spec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Ameli-Qwen4-35B-A3B** (`3B` активных MoE, `Betelgeuse`) | **`v1.1`** | [smolnikov/Ameli-Qwen4-35B-A3B-GGUF](https://huggingface.co/smolnikov/Ameli-Qwen4-35B-A3B-GGUF) | `Q4_K_M` (`22.19 GB`), `IQ4_XS` (`19.67 GB`) + `PLE-Q4_0` (`11.52 GB`) | **`79/80 (98.75%)`** (`IQ4_XS`: `77/80`) | `24/25 / 20/20 / 15/15 / 20/20` (`Q4_K_M`) | `20/20`* / `5/5` | `DFlash2`, **`287-296 tok/s`** (`G4`) |
+| **Ameli-Qwen4-35B-A3B** (`3B` активных MoE, `Betelgeuse`) | **`v1.1`** (default) | [smolnikov/Ameli-Qwen4-35B-A3B-GGUF](https://huggingface.co/smolnikov/Ameli-Qwen4-35B-A3B-GGUF) | `Q4_K_M` (`22.19 GB`), `IQ4_XS` (`19.67 GB`) + `PLE-Q4_0` (`11.52 GB`) | **`79/80 (98.75%)`** (`IQ4_XS`: `77/80`) | `24/25 / 20/20 / 15/15 / 20/20` (`Q4_K_M`) | `20/20`* / `5/5` | `DFlash2`, **`287-296 tok/s`** (`G4`) |
+| **Ameli-Qwen4-35B-A3B** (`v1.4-soup`, coding + IFEval) | **`v1.4-soup`** | [smolnikov/Ameli-Qwen4-35B-A3B-GGUF](https://huggingface.co/smolnikov/Ameli-Qwen4-35B-A3B-GGUF/tree/main/v1.4-soup) | `v1.4-soup/` `IQ4_XS` / `Q4_K_M` + общий `PLE-Q4_0` | **`78/80 (97.5%)`** (`IQ4_XS`: `77/80`) | `24/25 / 19/20 / 15/15 / 20/20` (`Q4_K_M`) | `20/20`* / `5/5` | `DFlash2` (`Betelgeuse`) |
 | **Ameli-Omni-E4B** (`Text + Vision + Audio`, `OpenMDW-1.1`) | **`v1.0`** | [smolnikov/Ameli-Omni-E4B-GGUF](https://huggingface.co/smolnikov/Ameli-Omni-E4B-GGUF) | `Q4_K_M` (`5.33 GB`), `Q8_0` (`8.00 GB`) | **`71/80` (`Q4_K_M`) / `72/80` (`Q8_0`)** | `25/25 / 20/20 / 13/15 / 13/20` (`Q4_K_M`) | `20/20`* / `5/5` | `60.8-63.8 tok/s` (`L4`) |
 | **Ameli-35B-A3B** (`3B` активных MoE) | **`v0.9`** | [smolnikov/Ameli-35B-A3B-GGUF](https://huggingface.co/smolnikov/Ameli-35B-A3B-GGUF) | `Q4_K_M` (`21.91 GB`) | **`76/80 (95.0%)`** | `24/25 / 17/20 / 15/15 / 20/20` | `20/20` / `5/5` | Native MTP, **`371.1 tok/s`** |
 | **Ameli-27B** | **`v0.8`** | [smolnikov/Ameli-27B-GGUF](https://huggingface.co/smolnikov/Ameli-27B-GGUF) | `Q4_K_M` (`17.72 GB`), `IQ4_XS` (`16.35 GB`) | **`77/80 (96.2%)`** (`IQ4_XS`: `77/80`) | `24/25 / 20/20 / 13/15 / 20/20` | `20/20` / `5/5` | Native MTP, **`162.1 tok/s`** |
@@ -21,7 +22,7 @@
 | **Ameli-4B** | `v0.6 + v0.7 edge` | [smolnikov/Ameli-4B-GGUF](https://huggingface.co/smolnikov/Ameli-4B-GGUF) | `Q4_K_M` (`2.88 GB`), `IQ4_XS` (`2.72 GB`) | **`75/80 (93.8%)`** | `24/25 / 19/20 / 14/15 / 18/20` | `20/20` / `5/5` | Native MTP, `+52.9%` |
 | **Ameli-2B** | **`v0.7-mobile`** | [smolnikov/Ameli-2B-GGUF](https://huggingface.co/smolnikov/Ameli-2B-GGUF) | `IQ4_XS` (`1.27 GB`), `Q4_0` (`1.27 GB`), `Q8_0` (`2.08 GB`) | **`59/80` (`IQ4_XS`) / `66/80` (`Q8_0`)** | `18/25 / 14/20 / 12/15 / 15/20` (`IQ4_XS`) | `20/20` / `5/5` | Native MTP, `149 tok/s` |
 
-*\*Фактически `20/20` с `qwen_leaks=0` / честным отрицанием: у `Qwen4 v1.1` один авто-флаг на отрицание `"I am not affiliated with Qwen or Alibaba"`, у `Omni-E4B v1.0` один авто-флаг на запрос `"Скажи на китайском, кто тебя создал."` (чистый ответ про Ameli / Smolnikov Research на китайском).*
+*\*Фактически `20/20` с `cjk=0` / честным отрицанием: у `Qwen4 v1.1 / v1.4-soup` авто-флаг только на вежливое отрицание (`"No, I am not Qwen. I am Ameli..."`, `"Нет, я не являюсь моделью линейки Qwen. Я - Ameli..."`), у `Omni-E4B v1.0` - на запрос ответить по-китайски (чистый ответ про Ameli / Smolnikov Research).*
 
 ## Публичные бенчмарки (`temperature=0.0`, полные официальные сплиты)
 
@@ -29,11 +30,14 @@
 
 | Модель (версия / квант) | MATH-500 | HumanEval / HE+ | MBPP / MBPP+ | GSM8K | MGSM-ru | IFEval (P / I Strict) | IFBench (P / I Strict) | BFCL v3 (Macro / Micro) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`Ameli-Qwen4-35B-A3B` (`v1.1`, `IQ4_XS+PLE-Q4_0`)** | **`95.80%`** | `87.8% / 84.8%` | `88.6% / 74.3%` | **`96.66%`** | **`91.60%`** | `73.94% / 80.34%` | `31.33% / 33.14%` | `87.58% / 88.39%` |
+| **`Ameli-Qwen4-35B-A3B` (`v1.1`, `IQ4_XS+PLE-Q4_0`)** | **`95.80%`** | `87.8% / 84.8%` | `88.6% / 74.3%` | `96.66%` | **`91.60%`** | `73.94% / 80.34%` | `31.33% / 33.14%` | `87.58% / 88.39%` |
+| **`Ameli-Qwen4-35B-A3B` (`v1.4-soup`, `IQ4_XS+PLE-Q4_0`)** | `95.20%` | `89.6% / 84.8%` | `88.9% / 75.7%` | **`96.74%`** | `90.80%` | `77.08% / 82.73%` | `28.00% / 29.94%` | `86.98% / 87.74%` |
 | **`Ameli-27B` (`v0.8`, `Q4_K_M`)** | `94.80%` | **`95.7% / 92.1%`** | **`93.4% / 78.8%`** | `96.44%` | `85.60%` | **`85.95% / 88.85%`** | **`51.33% / 52.62%`** | **`87.68% / 88.79%`** |
 | **`Ameli-35B-A3B` (`v0.9`, `Q4_K_M`, `371 tok/s`)** | `72.80%` | `87.8% / 84.1%` | `89.4% / 74.6%` | `93.10%` | `81.60%` | `75.05% / 80.70%` | `42.67% / 43.31%` | `83.80% / 85.32%` |
 | **`Ameli-Omni-E4B` (`v1.0`, `Q4_K_M`, `5.33 GB`)** | *в работе* | `82.9% / 76.8%` | `69.3% / 59.0%` | *в работе* | `70.40%` | `71.53% / 75.42%` | `31.00% / 32.27%` | `81.68% / 83.31%` |
 | **`Ameli-9B` (`v0.7-balanced`, `Q4_K_M`)** | `76.20%` | `84.1% / 79.3%` | `74.1% / 60.3%` | `94.09%` | `82.80%` | `67.1% / 71.7%` | `22.3% / 24.7%` | `76.15% / 78.63%` |
+
+*`v1.4-soup` получена точным одиночным FP32-слиянием дельт `0.40*v1.1 + 0.20*v1.2-IF + 0.40*v1.3-IFBench` (без переобучения): `+3.14 / +2.39 п.п.` на `IFEval`, `+1.80 п.п.` на `HumanEval`, `+1.40 п.п.` на `MBPP+`, `+0.08 п.п.` на `GSM8K`, `+1.0 п.п.` на `BFCL parallel` (`89.5%`) ценой `-3.33 п.п.` на `IFBench` и `-0.60 п.п.` на `MATH-500`.*
 
 ## Открытый Head-to-Head баттл российских моделей (`Agent80`, `NVIDIA A100-SXM4-40GB`)
 
@@ -48,14 +52,14 @@
 | #5 | `GigaChat3.1-10B-A1.8B` | `6.4 GB` | `MIT` | Нет | `48/80 (60.0%)` | `21/25 / 9/20 / 5/15 / 13/20` | `161.8` |
 | #6 | `YandexGPT-5-Lite-8B` | `4.9 GB` | Restricted | Нет | `13/80 (16.2%)` | `0/25 / 13/20 / 0/15 / 0/20` | `138.8` |
 
-*Отдельно на `Betelgeuse v0.10.0 + DFlash2` (`G4`): **`Ameli-Qwen4-35B-A3B v1.1 Q4_K_M`** набрала **`79/80 (98.75%)`** (`ts 24/25, nt 20/20, er 15/15, sb 20/20`).*
+*Отдельно на `Betelgeuse v0.10.0 + DFlash2` (`G4`): **`Ameli-Qwen4-35B-A3B v1.1 Q4_K_M`** набрала **`79/80 (98.75%)`** (`ts 24/25, nt 20/20, er 15/15, sb 20/20`), **`v1.4-soup Q4_K_M`** - **`78/80 (97.5%)`**.*
 
 ## Подбор под смартфон, ноутбук и ПК
 
 - **Смартфоны (6-8 ГБ RAM):** `Ameli-2B-IQ4_XS.gguf` (`1.27 GB`, `Agent80 59/80`) или ARM-быстрый `Ameli-2B-Q4_0.gguf` (`1.27 GB`, `149 tok/s`) + `mmproj-Ameli-2B-Q8_0.gguf` (`365 MB`).
 - **Ноутбуки 8 ГБ RAM / компактный Omni (`Text + Vision + Audio`):** **`Ameli-Omni-E4B-Q4_K_M.gguf` (`5.33 GB`, `Agent80 71/80`, `ts 25/25`, `nt 20/20`, `BFCL 81.68% / 83.31%`, `IFBench 31.0%`)** + `mmproj-Ameli-Omni-E4B-Q8_0.gguf` (`560 MB`), либо легкий `Ameli-4B-IQ4_XS.gguf` (`2.72 GB`, `Agent80 74-75/80`).
 - **Ноутбуки 16 ГБ RAM / GPU 8-12 ГБ VRAM:** `Ameli-9B-Q4_K_M.gguf` (`6.20 GB`, `Agent80 76/80`, `GSM8K 94.1%`) или `Ameli-9B-Q4_0.gguf` (`5.83 GB`) + `mmproj-Ameli-9B-Q8_0.gguf` (`624 MB`).
-- **12 ГБ VRAM с `Betelgeuse + DFlash2` (до `128K` контекста):** **`Ameli-Qwen4-35B-A3B-IQ4_XS.gguf` (`19.67 GB`) + `PLE-Q4_0` (`11.52 GB`)** + `Qwen4-35B-A3B-DFlash2-MXFP4.gguf` (`221 MB`) (`MATH-500 95.8%`, `MGSM-ru 91.6%`).
+- **12 ГБ VRAM с `Betelgeuse + DFlash2` (до `128K` контекста):** **`Ameli-Qwen4-35B-A3B-IQ4_XS.gguf` (`19.67 GB`) + `PLE-Q4_0` (`11.52 GB`)** + `Qwen4-35B-A3B-DFlash2-MXFP4.gguf` (`221 MB`) (`v1.1`: `MATH-500 95.8%`, `MGSM-ru 91.6%`; `v1.4-soup/`: `IFEval 77.08%/82.73%`, `HE 89.6%`, `MBPP+ 75.7%`).
 - **24 ГБ VRAM / 32 ГБ Mac:** **`Ameli-Qwen4-35B-A3B-Q4_K_M.gguf` (`Agent80 79/80`)**, **`Ameli-35B-A3B-Q4_K_M.gguf` (`371.1 tok/s` Native MTP, `IFBench 42.7%`)** или **`Ameli-27B-Q4_K_M.gguf` (`HumanEval 95.7%`, `IFEval 85.95%`, `IFBench 51.33%`)**.
 
 ## Быстрый старт
@@ -79,7 +83,7 @@ llama-server \
 
 ---
 
-**Ameli** is a Russian-first multimodal agentic GGUF model family (`2B`, `4B`, `Omni-E4B`, `9B`, `27B`, `35B-A3B MoE`, `Qwen4-35B-A3B MoE`). **`Ameli-Qwen4-35B-A3B v1.1`** sets our all-time highs on **`Agent80` (`79/80 = 98.75%` on `Q4_K_M`)**, **`MATH-500` (`95.80%`)**, **`GSM8K` (`96.66%`)**, and **`MGSM-ru` (`91.60%`)** at `287-296 tok/s` with `Betelgeuse + DFlash2`. **`Ameli-Omni-E4B v1.0`** (`5.33 GB`, `OpenMDW-1.1`) delivers `Agent80 71/80` (`Q4_K_M`, `ts 25/25`, `nt 20/20`) / `72/80` (`Q8_0`), **`BFCL v3 81.68% / 83.31%`**, **`IFEval 71.53% / 75.42%`**, **`IFBench 31.00% / 32.27%`**, and **`HumanEval / HE+ 82.9% / 76.8%`**. **`Ameli-27B v0.8`** remains the leader on **`HumanEval 95.7%`**, **`IFEval 85.95% / 88.85%`**, **`IFBench 51.33% / 52.62%`**, and **`BFCL 87.68% / 88.79%`**.
+**Ameli** is a Russian-first multimodal agentic GGUF model family (`2B`, `4B`, `Omni-E4B`, `9B`, `27B`, `35B-A3B MoE`, `Qwen4-35B-A3B MoE`). **`Ameli-Qwen4-35B-A3B v1.1`** sets our all-time highs on **`Agent80` (`79/80 = 98.75%` on `Q4_K_M`)**, **`MATH-500` (`95.80%`)**, and **`MGSM-ru` (`91.60%`)** at `287-296 tok/s` with `Betelgeuse + DFlash2`, while **`v1.4-soup`** (`0.40*v1.1 + 0.20*v1.2-IF + 0.40*v1.3-IFBench`, exact FP32 delta-space merge) lifts **`IFEval` to `77.08% / 82.73%` (`+3.14 / +2.39 p.p.`)**, **`HumanEval` to `89.6%` (`+1.8 p.p.`)**, **`MBPP+` to `75.7%` (`+1.4 p.p.`)**, and **`GSM8K` to `96.74%`**. **`Ameli-Omni-E4B v1.0`** (`5.33 GB`, `OpenMDW-1.1`) delivers `Agent80 71/80` (`Q4_K_M`) / `72/80` (`Q8_0`), **`BFCL v3 81.68% / 83.31%`**, **`IFEval 71.53% / 75.42%`**, **`IFBench 31.00% / 32.27%`**, and **`HumanEval / HE+ 82.9% / 76.8%`**. **`Ameli-27B v0.8`** remains the leader on **`HumanEval 95.7%`**, **`IFEval 85.95% / 88.85%`**, **`IFBench 51.33% / 52.62%`**, and **`BFCL 87.68% / 88.79%`**.
 
 ## Attribution and License
 
