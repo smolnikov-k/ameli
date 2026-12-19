@@ -1,0 +1,42 @@
+{
+  "model": "Muse-Glimmer-1.5-30B-base",
+  "quant": "UD-Q4_K_XL",
+  "reasoning_effort": "medium",
+  "slots": 2,
+  "ctx_size": 32768,
+  "suites": {
+    "mgsm_ru": {
+      "dataset": "juletxara/mgsm (ru)",
+      "harness": "math-verify==0.9.0",
+      "max_tokens": 4096,
+      "n_tasks": 250,
+      "passed": 238,
+      "accuracy": 0.952,
+      "elapsed_sec": 4207.6,
+      "empty_content": 0,
+      "truncated_length": 0,
+      "raw_think_in_content": 0,
+      "avg_reasoning_chars": 1431.9,
+      "avg_completion_tokens": 480.8
+    },
+    "humaneval": {
+      "dataset": "evalplus/humanevalplus",
+      "harness": "evalplus==0.3.1",
+      "max_tokens": 4096,
+      "n_tasks": 164,
+      "elapsed_sec": 4341.5,
+      "base_pass_at_1": 0.982,
+      "plus_pass_at_1": 0.939,
+      "empty_content": 1,
+      "truncated_length": 1,
+      "avg_reasoning_chars": 2092.6,
+      "avg_completion_tokens": 753.9,
+      "returncode": 0
+    },
+    "bfcl_simple_only": {
+      "n_tasks": 400,
+      "passed": 375,
+      "accuracy": 0.9375
+    }
+  }
+}

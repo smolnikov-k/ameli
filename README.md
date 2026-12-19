@@ -57,6 +57,14 @@
 
 *Отдельно на `Betelgeuse v0.10.0 + DFlash2` (`G4`): **`Ameli-Qwen4-35B-A3B v1.1 Q4_K_M`** набрала **`79/80 (98.75%)`** (`ts 24/25, nt 20/20, er 15/15, sb 20/20`), **`v1.4-soup Q4_K_M`** - **`78/80 (97.5%)`**.*
 
+### Входящий ориентир новой базы (`Muse-Glimmer-1.5-30B`, сток без дообучения)
+
+Для выбора следующего флагмана (`Ameli-Muse-30B`, `Apache-2.0`, 1M контекст, фото+видео) мы прогнали стоковый `UD-Q4_K_XL` (`reasoning_effort=medium`, без DFlash2) на тех же гейтах ([benchmarks/muse_glimmer_15_base_w32.json](benchmarks/muse_glimmer_15_base_w32.json)):
+- **`Agent80` сток:** `62/80 (77.5%)` (`ts 20/25`, `nt 13/20`, `er 10/15`, **`sb 19/20`**, гигиена `1.0 / 1.0 / 1.0 / 1.0`), **`Vision 5/5`** (`mmproj-Q4_K_M`).
+- **`MGSM-ru`:** **`95.20%`** (`238/250`, `empty=0`, `truncated=0`); **`HumanEval / HE+`:** **`98.20% / 93.90%`** (`empty=1`); **`BFCL v3 simple`:** **`93.75%`** (`375/400`).
+- **Скорость на `L4 23 GB` (без DFlash2):** prefill `436.8 tok/s`, decode `15.64 tok/s` (`14.97 GB` VRAM).
+- **Статус:** готовится дообучение **`Ameli-Muse-30B v1.0`** (закрытие `ts / nt / er / IPI / HITL` и идентичности `Ameli`).
+
 ## Подбор под смартфон, ноутбук и ПК
 
 - **Смартфоны (6-8 ГБ RAM):** `Ameli-2B-IQ4_XS.gguf` (`1.27 GB`, `Agent80 59/80`) или ARM-быстрый `Ameli-2B-Q4_0.gguf` (`1.27 GB`, `149 tok/s`) + `mmproj-Ameli-2B-Q8_0.gguf` (`365 MB`).
