@@ -1,0 +1,166 @@
+{
+  "model": "Ameli-4B-v1.0-w33f",
+  "ckpt": "s200",
+  "quant": "Q4_K_M",
+  "slots": 8,
+  "ctx_size": 98304,
+  "suites": {
+    "bfcl": {
+      "dataset": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+      "harness": "bfcl-eval (official AST checker)",
+      "scope": "nonlive_only",
+      "elapsed_sec": 1054.3,
+      "nonlive_macro": 0.7948,
+      "nonlive_micro": 0.8137,
+      "live_macro": null,
+      "live_micro": null,
+      "overall_macro": 0.7948,
+      "overall_micro": 0.8137,
+      "by_category": {
+        "simple": {
+          "n_tasks": 400,
+          "passed": 365,
+          "accuracy": 0.9125,
+          "avg_reasoning_chars": 186.2,
+          "elapsed_sec": 237.3
+        },
+        "multiple": {
+          "n_tasks": 200,
+          "passed": 184,
+          "accuracy": 0.92,
+          "avg_reasoning_chars": 214.0,
+          "elapsed_sec": 141.3
+        },
+        "parallel": {
+          "n_tasks": 200,
+          "passed": 123,
+          "accuracy": 0.615,
+          "avg_reasoning_chars": 206.7,
+          "elapsed_sec": 177.5
+        },
+        "parallel_multiple": {
+          "n_tasks": 200,
+          "passed": 147,
+          "accuracy": 0.735,
+          "avg_reasoning_chars": 252.0,
+          "elapsed_sec": 215.3
+        },
+        "irrelevance": {
+          "n_tasks": 240,
+          "passed": 190,
+          "accuracy": 0.7917,
+          "avg_reasoning_chars": 505.1,
+          "elapsed_sec": 280.2
+        }
+      }
+    },
+    "humaneval": {
+      "dataset": "evalplus/humanevalplus",
+      "harness": "evalplus==0.3.1",
+      "max_tokens": 4096,
+      "n_tasks": 164,
+      "elapsed_sec": 206.1,
+      "base_pass_at_1": 0.707,
+      "plus_pass_at_1": 0.689,
+      "empty_content": 1,
+      "truncated_length": 1,
+      "avg_reasoning_chars": 422.9,
+      "avg_completion_tokens": 316.9,
+      "returncode": 0
+    },
+    "mbpp": {
+      "dataset": "evalplus/mbppplus",
+      "harness": "evalplus==0.3.1",
+      "max_tokens": 4096,
+      "n_tasks": 378,
+      "elapsed_sec": 466.2,
+      "base_pass_at_1": 0.733,
+      "plus_pass_at_1": 0.616,
+      "empty_content": 11,
+      "truncated_length": 12,
+      "avg_reasoning_chars": 866.4,
+      "avg_completion_tokens": 298.3,
+      "returncode": 0
+    },
+    "ifeval": {
+      "dataset": "google/IFEval",
+      "harness": "lm-eval==0.4.13",
+      "max_tokens": 8192,
+      "n_samples": 541,
+      "elapsed_sec": 1712.3,
+      "prompt_level_strict_acc": 0.7467652495378928,
+      "prompt_level_loose_acc": 0.7781885397412199,
+      "inst_level_strict_acc": 0.8129496402877698,
+      "inst_level_loose_acc": 0.8369304556354916,
+      "empty_content": 5,
+      "raw_think_in_content": 0,
+      "result_file": "/content/w33f_4b/bench/ifeval/Ameli-4B/results_2026-12-20T11-55-34.125800.json"
+    },
+    "ifbench": {
+      "dataset": "allenai/IFBench_test",
+      "harness": "ifbench (official AllenAI Apache-2.0)",
+      "max_tokens": 8192,
+      "n_samples": 300,
+      "n_instructions": 344,
+      "elapsed_sec": 2530.3,
+      "prompt_level_strict_acc": 0.22,
+      "prompt_level_loose_acc": 0.2533,
+      "inst_level_strict_acc": 0.2442,
+      "inst_level_loose_acc": 0.2791,
+      "empty_content": 31,
+      "truncated_length": 70,
+      "raw_think_in_content": 1,
+      "avg_reasoning_chars": 3338.0,
+      "avg_completion_tokens": 2197.1
+    },
+    "mgsm_ru": {
+      "dataset": "juletxara/mgsm (ru)",
+      "harness": "math-verify==0.9.0",
+      "max_tokens": 4096,
+      "n_tasks": 250,
+      "passed": 186,
+      "accuracy": 0.744,
+      "elapsed_sec": 334.5,
+      "empty_content": 1,
+      "truncated_length": 3,
+      "raw_think_in_content": 0,
+      "avg_reasoning_chars": 577.3,
+      "avg_completion_tokens": 351.5
+    },
+    "gsm8k": {
+      "dataset": "openai/gsm8k",
+      "harness": "math-verify==0.9.0",
+      "max_tokens": 4096,
+      "n_tasks": 1319,
+      "passed": 1131,
+      "accuracy": 0.8575,
+      "elapsed_sec": 1561.1,
+      "empty_content": 2,
+      "truncated_length": 2,
+      "raw_think_in_content": 0,
+      "avg_reasoning_chars": 554.4,
+      "avg_completion_tokens": 319.2
+    },
+    "math500": {
+      "dataset": "HuggingFaceH4/MATH-500",
+      "harness": "math-verify==0.9.0",
+      "max_tokens": 8192,
+      "n_tasks": 500,
+      "passed": 284,
+      "accuracy": 0.568,
+      "elapsed_sec": 3501.6,
+      "empty_content": 65,
+      "truncated_length": 79,
+      "raw_think_in_content": 0,
+      "avg_reasoning_chars": 3415.7,
+      "avg_completion_tokens": 1866.7,
+      "by_level": {
+        "1": 0.7674,
+        "2": 0.7778,
+        "3": 0.619,
+        "4": 0.5469,
+        "5": 0.3433
+      }
+    }
+  }
+}
