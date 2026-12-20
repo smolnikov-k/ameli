@@ -5,7 +5,7 @@
 **Ameli** - линейка мультимодальных агентных моделей с приоритетом русского языка, адаптированная для локального запуска на сервере, ноутбуке или смартфоне пользователя (в том числе в [CapyAgent](https://github.com/smolnikov-k/ameli)) с поддержкой инструментов, изображений (`mmproj`), аудио (`Ameli-Omni-E4B`) и спекулятивного декодирования (`DFlash2` / Native MTP).
 
 Разработка: Исследовательский центр Смольникова (Kirill Smolnikov / CapyAgent). Код и документация релиза: https://github.com/smolnikov-k/ameli | Сайт: https://smolnikovresearch.ru/models/ameli/ | Попробовать: https://ameliai.ru
-Связанные модели быстрых решений: [Кивок 0.3B](https://huggingface.co/smolnikov/kivok-0.3b) и [Мигом 2B](https://huggingface.co/smolnikov/migom-2b).
+Связанные модели быстрых решений: **[Ameli-Decision-0.6B](https://huggingface.co/smolnikov/Ameli-Decision-0.6B)** (`v1.0`, `Apache-2.0`, single-pass RU/EN/KK), [Кивок 0.3B](https://huggingface.co/smolnikov/kivok-0.3b) и [Мигом 2B](https://huggingface.co/smolnikov/migom-2b).
 
 ## Модели линейки
 
@@ -65,6 +65,13 @@
 - **Скорость на `L4 23 GB` (без DFlash2):** prefill `436.8 tok/s`, decode `15.64 tok/s` (`14.97 GB` VRAM).
 - **Статус:** готовится дообучение **`Ameli-Muse-30B v1.0`** (закрытие `ts / nt / er / IPI / HITL` и идентичности `Ameli`).
 
+### Новая модель быстрых решений: `Ameli-Decision-0.6B v1.0` (`Apache-2.0`, single-pass RU/EN/KK)
+
+Компактная мультимодальная decision-модель (`0.59B`, один прямой проход без генерации текста, `~35 ms` p50 на L4 без `flash-linear-attention`, база `vllm-sr/d3-edge`, замороженные vision/video-башни) - [smolnikov/Ameli-Decision-0.6B](https://huggingface.co/smolnikov/Ameli-Decision-0.6B) ([benchmarks/ameli_decision_06b_v1.json](benchmarks/ameli_decision_06b_v1.json)):
+
+- **Маршрутизация агентов и защита (`n = 274`, RU + EN, held-out):** `action 77.74% ->` **`98.91%`**, `effort 49.64% ->` **`75.55%`**, `domain 75.55% ->` **`93.43%`**, `risk 72.63% ->` **`94.16%`**, **macro `68.89% -> 90.51% (+21.62 п.п.)`**.
+- **Фильтрация спама контакт-форм (`n = 300`, RU `210` / EN `60` / KK `30`, synthetic OOD):** **ROC-AUC `0.9488 -> 0.9993`**, **FPR @ `0.50`: `56.67% -> 0.67%` (`1/150`)** (`ru 0.95%`, `en 0.00%`, `kk 0.00%`), **Recall / FPR @ `0.85`: `96.67%` (`145/150`) / `0.00%` (`0/150`)**.
+
 ## Подбор под смартфон, ноутбук и ПК
 
 - **Смартфоны (6-8 ГБ RAM):** `Ameli-2B-IQ4_XS.gguf` (`1.27 GB`, `Agent80 59/80`) или ARM-быстрый `Ameli-2B-Q4_0.gguf` (`1.27 GB`, `149 tok/s`) + `mmproj-Ameli-2B-Q8_0.gguf` (`365 MB`).
@@ -98,6 +105,6 @@ llama-server \
 
 ## Attribution and License
 
-- `Ameli-2B / 4B / 9B / 27B / 35B-A3B / Qwen4-35B-A3B`: `Apache-2.0`.
+- `Ameli-2B / 4B / 9B / 27B / 35B-A3B / Qwen4-35B-A3B / Ameli-Decision-0.6B`: `Apache-2.0`.
 - `Ameli-Omni-E4B`: `OpenMDW-1.1` (derived from `nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16`).
 - Training datasets: commercial-compatible open datasets (`Apache-2.0`, `CC-BY-4.0`, `MIT`, `ODC-By`, `OpenMDW-1.1`).

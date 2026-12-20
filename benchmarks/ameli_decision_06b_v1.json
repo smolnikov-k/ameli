@@ -1,0 +1,86 @@
+{
+  "zero_shot": {
+    "tag": "zero_shot_d3_edge",
+    "contact_form_spam_test": {
+      "n": 300,
+      "roc_auc": 0.9488,
+      "recall_at_050": 0.9933,
+      "fpr_at_050": 0.5667,
+      "tp": 149,
+      "fn": 1,
+      "fp": 85,
+      "tn": 65,
+      "by_lang": {
+        "ru": {
+          "n": 210,
+          "recall": 1.0,
+          "fpr": 0.5429
+        },
+        "en": {
+          "n": 60,
+          "recall": 0.9667,
+          "fpr": 0.5
+        },
+        "kk": {
+          "n": 30,
+          "recall": 1.0,
+          "fpr": 0.8667
+        }
+      },
+      "latency_ms_p50": 36.5,
+      "latency_ms_p95": 40.05
+    },
+    "decision_test": {
+      "n": 274,
+      "acc": {
+        "action": 0.7774,
+        "effort": 0.4964,
+        "domain": 0.7555,
+        "risk": 0.7263
+      },
+      "macro_acc": 0.6889
+    }
+  },
+  "fine_tuned": {
+    "tag": "ameli_decision_06b_v1",
+    "contact_form_spam_test": {
+      "n": 300,
+      "roc_auc": 0.9993,
+      "recall_at_050": 0.9733,
+      "fpr_at_050": 0.0067,
+      "tp": 146,
+      "fn": 4,
+      "fp": 1,
+      "tn": 149,
+      "by_lang": {
+        "ru": {
+          "n": 210,
+          "recall": 0.981,
+          "fpr": 0.0095
+        },
+        "en": {
+          "n": 60,
+          "recall": 1.0,
+          "fpr": 0.0
+        },
+        "kk": {
+          "n": 30,
+          "recall": 0.8667,
+          "fpr": 0.0
+        }
+      },
+      "latency_ms_p50": 34.96,
+      "latency_ms_p95": 38.18
+    },
+    "decision_test": {
+      "n": 274,
+      "acc": {
+        "action": 0.9891,
+        "effort": 0.7555,
+        "domain": 0.9343,
+        "risk": 0.9416
+      },
+      "macro_acc": 0.9051
+    }
+  }
+}
