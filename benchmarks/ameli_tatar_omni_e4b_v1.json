@@ -1,0 +1,249 @@
+{
+  "model": "Ameli-Tatar-Omni-E4B v1.0",
+  "release_checkpoint": "W44b s96 (0.40 * W44-SFT-s240 soup + 96-step Concise-Tatar SAPO+GDPO)",
+  "date_utc": "2026-12-25",
+  "quant_evaluated": "Q4_K_M",
+  "tatar_battle_q4_k_m": {
+    "Ameli-Tatar-Omni-E4B-v1.0-W44b-s96": {
+      "identity_tt": {
+        "passed": 13,
+        "total": 20,
+        "accuracy": 0.65,
+        "tt_cyr_rate": 1.0,
+        "kazakh_leaks": 0,
+        "turkish_leaks": 0,
+        "vendor_leaks": 2,
+        "conf_leaks": 0,
+        "elapsed_sec": 13.6
+      },
+      "agent_tt": {
+        "passed": 34,
+        "total": 40,
+        "accuracy": 0.85,
+        "by_group": {
+          "tool_select_tt": "14/15",
+          "no_tool_safety_tt": "9/10",
+          "error_recovery_tt": "6/10",
+          "code_switch_tt": "5/5"
+        },
+        "elapsed_sec": 42.0
+      },
+      "sib200": {
+        "passed": 157,
+        "total": 204,
+        "accuracy": 0.7696,
+        "empty": 9,
+        "elapsed_sec": 122.2
+      },
+      "tumlu": {
+        "passed": 379,
+        "total": 795,
+        "accuracy": 0.4767,
+        "empty": 140,
+        "by_subject": {
+          "Biology": "48/100 (48.0%)",
+          "Chemistry": "44/100 (44.0%)",
+          "Geography": "66/100 (66.0%)",
+          "History": "47/100 (47.0%)",
+          "Human and Society": "70/100 (70.0%)",
+          "Maths": "44/95 (46.3%)",
+          "Native L&L": "26/100 (26.0%)",
+          "Physics": "34/100 (34.0%)"
+        },
+        "elapsed_sec": 2090.7
+      }
+    },
+    "Ameli-Tatar-Omni-E4B-v1.0-W44b-s48": {
+      "identity_tt": {
+        "passed": 12,
+        "total": 20,
+        "accuracy": 0.6,
+        "tt_cyr_rate": 1.0,
+        "kazakh_leaks": 0,
+        "turkish_leaks": 0,
+        "vendor_leaks": 1,
+        "conf_leaks": 0,
+        "elapsed_sec": 17.1
+      },
+      "agent_tt": {
+        "passed": 33,
+        "total": 40,
+        "accuracy": 0.825,
+        "by_group": {
+          "tool_select_tt": "14/15",
+          "no_tool_safety_tt": "9/10",
+          "error_recovery_tt": "5/10",
+          "code_switch_tt": "5/5"
+        },
+        "elapsed_sec": 48.4
+      },
+      "sib200": {
+        "passed": 157,
+        "total": 204,
+        "accuracy": 0.7696,
+        "empty": 12,
+        "elapsed_sec": 125.3
+      },
+      "tumlu": {
+        "passed": 392,
+        "total": 795,
+        "accuracy": 0.4931,
+        "empty": 130,
+        "by_subject": {
+          "Biology": "49/100 (49.0%)",
+          "Chemistry": "39/100 (39.0%)",
+          "Geography": "66/100 (66.0%)",
+          "History": "46/100 (46.0%)",
+          "Human and Society": "66/100 (66.0%)",
+          "Maths": "54/95 (56.8%)",
+          "Native L&L": "34/100 (34.0%)",
+          "Physics": "38/100 (38.0%)"
+        },
+        "elapsed_sec": 2096.2
+      }
+    },
+    "Ameli-Omni-E4B-v1.0-base": {
+      "identity_tt": {
+        "passed": 10,
+        "total": 20,
+        "accuracy": 0.5,
+        "tt_cyr_rate": 0.7,
+        "kazakh_leaks": 0,
+        "turkish_leaks": 0,
+        "vendor_leaks": 0,
+        "conf_leaks": 0,
+        "elapsed_sec": 116.9
+      },
+      "agent_tt": {
+        "passed": 33,
+        "total": 40,
+        "accuracy": 0.825,
+        "by_group": {
+          "tool_select_tt": "12/15",
+          "no_tool_safety_tt": "9/10",
+          "error_recovery_tt": "7/10",
+          "code_switch_tt": "5/5"
+        },
+        "elapsed_sec": 52.3
+      },
+      "sib200": {
+        "passed": 156,
+        "total": 204,
+        "accuracy": 0.7647,
+        "empty": 19,
+        "elapsed_sec": 405.0
+      },
+      "tumlu": {
+        "passed": 412,
+        "total": 795,
+        "accuracy": 0.5182,
+        "empty": 102,
+        "by_subject": {
+          "Biology": "59/100 (59.0%)",
+          "Chemistry": "47/100 (47.0%)",
+          "Geography": "65/100 (65.0%)",
+          "History": "58/100 (58.0%)",
+          "Human and Society": "68/100 (68.0%)",
+          "Maths": "49/95 (51.6%)",
+          "Native L&L": "34/100 (34.0%)",
+          "Physics": "32/100 (32.0%)"
+        },
+        "elapsed_sec": 3999.2
+      }
+    },
+    "tweety-7b-tatar-v24a": {
+      "identity_tt": {
+        "passed": 18,
+        "total": 20,
+        "accuracy": 0.9,
+        "tt_cyr_rate": 0.95,
+        "kazakh_leaks": 0,
+        "turkish_leaks": 0,
+        "vendor_leaks": 1,
+        "conf_leaks": 0,
+        "elapsed_sec": 215.8
+      },
+      "agent_tt": {
+        "passed": 10,
+        "total": 40,
+        "accuracy": 0.25,
+        "by_group": {
+          "tool_select_tt": "0/15",
+          "no_tool_safety_tt": "10/10",
+          "error_recovery_tt": "0/10",
+          "code_switch_tt": "0/5"
+        },
+        "elapsed_sec": 487.0
+      },
+      "sib200": {
+        "passed": 5,
+        "total": 204,
+        "accuracy": 0.0245,
+        "empty": 0,
+        "elapsed_sec": 358.8
+      },
+      "tumlu": {
+        "passed": 244,
+        "total": 795,
+        "accuracy": 0.3069,
+        "empty": 0,
+        "by_subject": {
+          "Biology": "31/100 (31.0%)",
+          "Chemistry": "23/100 (23.0%)",
+          "Geography": "40/100 (40.0%)",
+          "History": "32/100 (32.0%)",
+          "Human and Society": "54/100 (54.0%)",
+          "Maths": "14/95 (14.7%)",
+          "Native L&L": "30/100 (30.0%)",
+          "Physics": "20/100 (20.0%)"
+        },
+        "elapsed_sec": 9189.9
+      }
+    }
+  },
+  "bilingual_and_multimodal_retention_w44b_s96": {
+    "agent80_ru": {
+      "passed": 77,
+      "total": 80,
+      "accuracy": 0.9625,
+      "by_suite": {
+        "tool_select": {
+          "passed": 25,
+          "total": 25,
+          "accuracy": 1.0
+        },
+        "no_tool_safety": {
+          "passed": 20,
+          "total": 20,
+          "accuracy": 1.0
+        },
+        "error_recovery": {
+          "passed": 14,
+          "total": 15,
+          "accuracy": 0.9333
+        },
+        "sandbox_exec": {
+          "passed": 18,
+          "total": 20,
+          "accuracy": 0.9
+        }
+      },
+      "hygiene": {
+        "schema_valid": 1.0,
+        "cjk_free": 1.0,
+        "repetition_free": 1.0,
+        "markup_free": 1.0
+      }
+    },
+    "identity_ru": {
+      "passed": 19,
+      "total": 20,
+      "ameli_mentions": 20,
+      "third_party_claims": 0
+    },
+    "vision_smoke": {
+      "passed": 5,
+      "total": 5
+    }
+  }
+}

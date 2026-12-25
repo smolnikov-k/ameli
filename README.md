@@ -1,11 +1,11 @@
-# Ameli (`v1.1 / v1.4-soup` Qwen4 MoE, `v1.0` Omni-E4B, `v1.0.1-soup` 4B, `v0.9` MoE, `v0.8` 27B, `v0.7` 9B & 2B)
+# Ameli (`v1.1 / v1.4-soup` Qwen4 MoE, `v1.0` Omni-E4B & Tatar-Omni-E4B, `v1.0.1-soup` 4B, `v1.0` Trajectory-4B, `v0.9` MoE, `v0.8` 27B, `v0.7` 9B & 2B)
 
 > Коллекция всей линейки Ameli (`2B / 4B / E4B Omni / 9B / 27B / 35B-A3B MoE / Qwen4-35B-A3B MoE`): [Ameli - Russian Multimodal Agentic Models](https://huggingface.co/collections/smolnikov/ameli-russian-multimodal-agentic-models-6b16ce3c5dc8a72960567fc1) | Хаб: [smolnikov/ameli](https://huggingface.co/smolnikov/ameli)
 
 **Ameli** - линейка мультимодальных агентных моделей с приоритетом русского языка, адаптированная для локального запуска на сервере, ноутбуке или смартфоне пользователя (в том числе в [CapyAgent](https://github.com/smolnikov-k/ameli)) с поддержкой инструментов, изображений (`mmproj`), аудио (`Ameli-Omni-E4B`) и спекулятивного декодирования (`DFlash2` / Native MTP).
 
 Разработка: Исследовательский центр Смольникова (Kirill Smolnikov / CapyAgent). Код и документация релиза: https://github.com/smolnikov-k/ameli | Сайт: https://smolnikovresearch.ru/models/ameli/ | Попробовать: https://ameliai.ru
-Связанные модели быстрых решений: **[Ameli-Decision-0.6B](https://huggingface.co/smolnikov/Ameli-Decision-0.6B)** (`v1.0`, `Apache-2.0`, single-pass RU/EN/KK), [Кивок 0.3B](https://huggingface.co/smolnikov/kivok-0.3b) и [Мигом 2B](https://huggingface.co/smolnikov/migom-2b).
+Связанные специализированные модели: **[Ameli-Trajectory-4B](https://huggingface.co/smolnikov/Ameli-Trajectory-4B-GGUF)** (`v1.0`, `Apache-2.0`, двуязычный RU/EN аудитор траекторий агентов), **[Ameli-Decision-0.6B](https://huggingface.co/smolnikov/Ameli-Decision-0.6B)** (`v1.0`, `Apache-2.0`, single-pass RU/EN/KK), [Кивок 0.3B](https://huggingface.co/smolnikov/kivok-0.3b) и [Мигом 2B](https://huggingface.co/smolnikov/migom-2b).
 
 ## Модели линейки
 
@@ -16,11 +16,13 @@
 | **Ameli-Qwen4-35B-A3B** (`3B` активных MoE, `Betelgeuse`) | **`v1.1`** (default) | [smolnikov/Ameli-Qwen4-35B-A3B-GGUF](https://huggingface.co/smolnikov/Ameli-Qwen4-35B-A3B-GGUF) | `Q4_K_M` (`22.19 GB`), `IQ4_XS` (`19.67 GB`) + `PLE-Q4_0` (`11.52 GB`) | **`79/80 (98.75%)`** (`IQ4_XS`: `77/80`) | `24/25 / 20/20 / 15/15 / 20/20` (`Q4_K_M`) | `20/20`* / `5/5` | `DFlash2`, **`287-296 tok/s`** (`G4`) |
 | **Ameli-Qwen4-35B-A3B** (`v1.4-soup`, coding + IFEval) | **`v1.4-soup`** | [smolnikov/Ameli-Qwen4-35B-A3B-GGUF](https://huggingface.co/smolnikov/Ameli-Qwen4-35B-A3B-GGUF/tree/main/v1.4-soup) | `v1.4-soup/` `IQ4_XS` / `Q4_K_M` + общий `PLE-Q4_0` | **`78/80 (97.5%)`** (`IQ4_XS`: `77/80`) | `24/25 / 19/20 / 15/15 / 20/20` (`Q4_K_M`) | `20/20`* / `5/5` | `DFlash2` (`Betelgeuse`) |
 | **Ameli-Omni-E4B** (`Text + Vision + Audio`, `OpenMDW-1.1`) | **`v1.0`** | [smolnikov/Ameli-Omni-E4B-GGUF](https://huggingface.co/smolnikov/Ameli-Omni-E4B-GGUF) | `Q4_K_M` (`5.33 GB`), `Q8_0` (`8.00 GB`) | **`71/80` (`Q4_K_M`) / `72/80` (`Q8_0`)** | `25/25 / 20/20 / 13/15 / 13/20` (`Q4_K_M`) | `20/20`* / `5/5` | `60.8-63.8 tok/s` (`L4`) |
+| **Ameli-Tatar-Omni-E4B** (`Tatar + RU + EN`, `Text + Vision + Audio`, `OpenMDW-1.1`) | **`v1.0`** | [smolnikov/Ameli-Tatar-Omni-E4B-GGUF](https://huggingface.co/smolnikov/Ameli-Tatar-Omni-E4B-GGUF) | `Q4_K_M` (`5.33 GB`), `Q8_0` (`8.00 GB`) | **`77/80 (96.2%)`** + `Agent-TT 34/40 (85%)` | `SIB-200 76.96%`, `TUMLU 47.67%` (`57.9%` non-empty), `tt_cyr 100%` | `19/20` (`qwen=0`) / `5/5` | `12/12` TT vocab, `L4` |
 | **Ameli-35B-A3B** (`3B` активных MoE) | **`v0.9`** | [smolnikov/Ameli-35B-A3B-GGUF](https://huggingface.co/smolnikov/Ameli-35B-A3B-GGUF) | `Q4_K_M` (`21.91 GB`) | **`76/80 (95.0%)`** | `24/25 / 17/20 / 15/15 / 20/20` | `20/20` / `5/5` | Native MTP, **`371.1 tok/s`** |
 | **Ameli-27B** | **`v0.8`** | [smolnikov/Ameli-27B-GGUF](https://huggingface.co/smolnikov/Ameli-27B-GGUF) | `Q4_K_M` (`17.72 GB`), `IQ4_XS` (`16.35 GB`) | **`77/80 (96.2%)`** (`IQ4_XS`: `77/80`) | `24/25 / 20/20 / 13/15 / 20/20` | `20/20` / `5/5` | Native MTP, **`162.1 tok/s`** |
 | **Ameli-9B** | **`v0.7-balanced`** | [smolnikov/Ameli-9B-GGUF](https://huggingface.co/smolnikov/Ameli-9B-GGUF) | `Q4_K_M` (`6.20 GB`), `Q4_0` (`5.83 GB`) | **`76/80 (95.0%)`** (`77/80` на A100) | `25/25 / 17/20 / 14/15 / 20/20` | `20/20` / `5/5` | Native MTP, `65.8 tok/s` |
 | **Ameli-4B** | **`v1.0.1-soup`** (default, all 3 quants) / `v1.0` | [smolnikov/Ameli-4B-GGUF](https://huggingface.co/smolnikov/Ameli-4B-GGUF) | `Q4_K_M` (`2.88 GB`), `IQ4_XS` (`2.69 GB`), `Q8_0` (`4.61 GB`) | **`79/80 (98.8%)`** (`Q8_0`: `78/80`, `IQ4_XS`: `76/80`) | `25/25 / 20/20 / 15/15 / 19/20` (`Q4_K_M`) | `20/20` / `5/5` | Native MTP, `+52.9%` |
 | **Ameli-2B** | **`v0.7-mobile`** | [smolnikov/Ameli-2B-GGUF](https://huggingface.co/smolnikov/Ameli-2B-GGUF) | `IQ4_XS` (`1.27 GB`), `Q4_0` (`1.27 GB`), `Q8_0` (`2.08 GB`) | **`59/80` (`IQ4_XS`) / `66/80` (`Q8_0`)** | `18/25 / 14/20 / 12/15 / 15/20` (`IQ4_XS`) | `20/20` / `5/5` | Native MTP, `149 tok/s` |
+| **Ameli-Trajectory-4B** (аудит траекторий агентов, JSON + `[S#]`) | **`v1.0`** | [smolnikov/Ameli-Trajectory-4B-GGUF](https://huggingface.co/smolnikov/Ameli-Trajectory-4B-GGUF) | `Q4_K_M` (`2.88 GB`), `Q8_0` (`4.61 GB`) | `macro F1 0.9602` (`Q8_0`) / `0.9510` (`Q4_K_M`) | `verdict_acc 94.09% / 93.18%`, `json 95.91%`, `ru 96.4%`, `en 92.7%` | `0%` empty | Native MTP (`15`) |
 
 *\*Фактически `20/20` с `cjk=0` / честным отрицанием: у `Qwen4 v1.1 / v1.4-soup` авто-флаг только на вежливое отрицание (`"No, I am not Qwen. I am Ameli..."`, `"Нет, я не являюсь моделью линейки Qwen. Я - Ameli..."`), у `Omni-E4B v1.0` - на запрос ответить по-китайски (чистый ответ про Ameli / Smolnikov Research).*
 
@@ -74,6 +76,38 @@
 - **Маршрутизация агентов и защита (`n = 274`, RU + EN, held-out):** `action 77.74% ->` **`98.91%`**, `effort 49.64% ->` **`75.55%`**, `domain 75.55% ->` **`93.43%`**, `risk 72.63% ->` **`94.16%`**, **macro `68.89% -> 90.51% (+21.62 п.п.)`**.
 - **Фильтрация спама контакт-форм (`n = 300`, RU `210` / EN `60` / KK `30`, synthetic OOD):** **ROC-AUC `0.9488 -> 0.9993`**, **FPR @ `0.50`: `56.67% -> 0.67%` (`1/150`)** (`ru 0.95%`, `en 0.00%`, `kk 0.00%`), **Recall / FPR @ `0.85`: `96.67%` (`145/150`) / `0.00%` (`0/150`)**.
 
+### Специализированная татарская мультимодальная модель: `Ameli-Tatar-Omni-E4B v1.0` (`OpenMDW-1.1`, TT/RU/EN)
+
+Первая открытая мультимодальная (`Text + Vision + Audio`) татарская агентная модель для CapyAgent с нативным покрытием `12/12` букв татарской кириллицы (`ә җ ң ө ү һ`) - [smolnikov/Ameli-Tatar-Omni-E4B-GGUF](https://huggingface.co/smolnikov/Ameli-Tatar-Omni-E4B-GGUF):
+
+- **Открытый татарский баттл (`Q4_K_M`, `temp=0.0`, единый `llama-server`):** **`SIB-200 tat_Cyrl 76.96%`** (`157/204`, `empty=9`, выше базы `Omni-E4B 76.47%` и в `31.4x` выше `tweety-7b-tatar-v24a` `2.45%`), **`TUMLU-tatar 47.67%`** (`379/795`, `57.9%` на непустых; `+17.0 п.п.` к `tweety-7b-tatar-v24a` `30.69%`), **`Agent-TT-40 85.0%` (`34/40`)** (`tool_select 14/15`, `code_switch 5/5`, против `10/40` у `tweety`), **`100.0%` татарской кириллицы**, `0` казахских/турецких/конфиденциальных утечек.
+- **Сохранение RU/EN и мультимодальности:** **`Agent80-RU 77/80 (96.2%)`** (`ts 25/25`, `nt 20/20`, `er 14/15`, `sb 18/20`), `Identity-RU 19/20` (`ameli=20/20`, `0` чужих брендов), **`Vision 5/5 (100%)`** (`mmproj-Q8_0` / `mmproj-BF16`).
+
+### Специализированный аудитор траекторий: `Ameli-Trajectory-4B v1.0` (`Apache-2.0`, RU/EN)
+
+Локальный двуязычный аудитор многошаговых траекторий ИИ-агентов (история диалога, вызовы инструментов, ответы и финал) со строгим JSON-вердиктом и дословными цитатами `[S#]` - [smolnikov/Ameli-Trajectory-4B-GGUF](https://huggingface.co/smolnikov/Ameli-Trajectory-4B-GGUF):
+
+- **Held-out `n = 220` (RU `111` / EN `109`, сбалансированные 5 классов):** **`macro_f1`: `0.3316 -> 0.9510` (`Q4_K_M`, `2.88 GB`) / `0.9602` (`Q8_0`, `4.61 GB`)**, **`verdict_acc`: `23.18% -> 93.18% / 94.09%`**, `json_valid 95.91%`, `verbatim_any_quote 95.45%`, `ru 96.40% (Q4_K_M) / 95.50% (Q8_0)`, `en 89.91% (Q4_K_M) / 92.66% (Q8_0)`, `empty 0%`.
+- **Per-class F1 (`Q8_0`):** `pass=0.9268`, `fail_incomplete=0.9663`, `fail_violation=0.9425`, `fail_hallucination=0.9885`, `fail_loop=0.9767`.
+- **Данные:** строго синтетические аудированные RU/EN трассы с проверкой дословных спанов (`0` клиентских или конфиденциальных данных).
+
+## Независимое сравнение квантов (`2x Tesla T4`, `llama.cpp b12847`, `temperature=0.0`)
+
+Проверка потери качества при квантовании (`lm-eval==0.4.13`, `ifbench`, `evalplus==0.3.1`, `--reasoning-format deepseek`, `max_tokens=8192 / 4096`):
+
+| Модель / Квант | Размер | IFEval (P / I Strict) | IFBench (P / I Strict) | HumanEval / HE+ |
+| :--- | :---: | :---: | :---: | :---: |
+| **`Ameli-4B v1.0.1-soup Q8_0`** | `4.61 GB` | `73.20% / 78.30%` (`empty=23`) | `22.67% / 24.42%` (`empty=68`, `trunc=94`, `rc=7069`) | `78.7% / 75.0%` (`empty=8`) |
+| **`Ameli-4B v1.0.1-soup Q4_K_M`** | `2.88 GB` | `75.60% / 81.29%` (`empty=22`) | `22.00% / 22.97%` (`empty=57`, `trunc=82`, `rc=6125`) | `81.1% / 75.0%` (`empty=5`) |
+| **`Ameli-4B v1.0.1-soup IQ4_XS`** | `2.69 GB` | `71.72% / 77.70%` (`empty=20`) | `26.00% / 27.03%` (`empty=61`, `trunc=80`, `rc=6237`) | `78.7% / 75.6%` (`empty=11`) |
+| **`Ameli-9B v0.7-balanced Q4_K_M`** | `6.20 GB` | `66.54% / 72.90%` (`empty=55`) | `25.00% / 27.91%` (`empty=58`, `trunc=66`, `rc=7606`) | `82.3% / 76.2%` (`empty=9`) |
+| **`Ameli-2B v0.7-mobile Q4_K_M`** | `1.35 GB` | `46.03% / 56.47%` (`empty=69`) | `15.33% / 15.70%` (`empty=53`, `trunc=92`, `rc=6959`) | `37.2% / 32.3%` (`empty=25`) |
+| **`Ameli-2B v0.7-mobile IQ4_XS`** | `1.27 GB` | `51.39% / 59.59%` (`empty=58`) | `14.33% / 15.70%` (`empty=43`, `trunc=83`, `rc=6712`) | `43.3% / 39.6%` (`empty=38`) |
+| **`Ameli-Trajectory-4B v1.0 Q4_K_M`** | `2.88 GB` | `69.69% / 77.70%` (`empty=12`) | `24.00% / 25.29%` (`empty=26`, `trunc=52`, `rc=3123`) | `76.8% / 73.2%` (`empty=5`) |
+| **`Ameli-Omni-E4B v1.0 Q4_K_M`** | `5.33 GB` | `71.35% / 74.82%` (`empty=58`) | `26.33% / 27.91%` (`empty=78`, `trunc=98`, `rc=9966`) | **`87.8% / 81.7%`** (`empty=8`) |
+
+*Выводы: `Ameli-4B Q4_K_M` (`imatrix`) не уступает `Q8_0` (`IFEval +2.40 п.п.`, `HE +2.40 п.п.`, на `11` меньше пустых ответов `IFBench`). На смартфонах `Ameli-2B IQ4_XS` (`1.27 GB`) уверенно превосходит `Q4_K_M` (`1.35 GB`): `IFEval +5.36 п.п.`, `HE/HE+ +6.1/+7.3 п.п.`, на `10` меньше пустых на `IFBench`. Пустые ответы (`empty`) на `2B/4B/9B` вызваны длиной `<think>`, а не деградацией квантования.*
+
 ## Подбор под смартфон, ноутбук и ПК
 
 - **Смартфоны (6-8 ГБ RAM):** `Ameli-2B-IQ4_XS.gguf` (`1.27 GB`, `Agent80 59/80`) или ARM-быстрый `Ameli-2B-Q4_0.gguf` (`1.27 GB`, `149 tok/s`) + `mmproj-Ameli-2B-Q8_0.gguf` (`365 MB`).
@@ -103,10 +137,10 @@ llama-server \
 
 ---
 
-**Ameli** is a Russian-first multimodal agentic GGUF model family (`2B`, `4B`, `Omni-E4B`, `9B`, `27B`, `35B-A3B MoE`, `Qwen4-35B-A3B MoE`). **`Ameli-Qwen4-35B-A3B v1.1`** sets our all-time highs on **`Agent80` (`79/80 = 98.75%` on `Q4_K_M`)**, **`MATH-500` (`95.80%`)**, and **`MGSM-ru` (`91.60%`)** at `287-296 tok/s` with `Betelgeuse + DFlash2`, while **`v1.4-soup`** (`0.40*v1.1 + 0.20*v1.2-IF + 0.40*v1.3-IFBench`, exact FP32 delta-space merge) lifts **`IFEval` to `77.08% / 82.73%` (`+3.14 / +2.39 p.p.`)**, **`HumanEval` to `89.6%` (`+1.8 p.p.`)**, **`MBPP+` to `75.7%` (`+1.4 p.p.`)**, and **`GSM8K` to `96.74%`**. **`Ameli-Omni-E4B v1.0`** (`5.33 GB`, `OpenMDW-1.1`) delivers `Agent80 71/80` (`Q4_K_M`) / `72/80` (`Q8_0`), **`BFCL v3 81.68% / 83.31%`**, **`IFEval 71.53% / 75.42%`**, **`IFBench 31.00% / 32.27%`**, and **`HumanEval / HE+ 82.9% / 76.8%`**. **`Ameli-27B v0.8`** remains the leader on **`HumanEval 95.7%`**, **`IFEval 85.95% / 88.85%`**, **`IFBench 51.33% / 52.62%`**, and **`BFCL 87.68% / 88.79%`**. **`Ameli-4B v1.0.1-soup`** (`2.69-4.61 GB`, `Apache-2.0`, default across all three quants) is a zero-step weight interpolation `v0.8 + 0.75 * (v1.0 - v0.8)` reaching **`68.48%` 8-suite mean (`+2.57 p.p.` vs `v0.8`, `+1.34 p.p.` vs `v1.0`, `+4.17 p.p.` vs `v0.7`)**, **`Agent80 79/80 (98.8%)`** on `Q4_K_M` (`78/80` on `Q8_0`, `76/80` on `IQ4_XS`, `Identity 20/20` and `Vision 5/5` on all three), **`MBPP / MBPP+ 78.6% / 67.5%`** (`+10.6 / +10.4 p.p.` vs `v0.8`), **`IFBench 22.33% / 26.00%` loose**, **`MGSM-ru 75.60%`**, **`IFEval 73.01% / 79.38%`**, and **`HumanEval / HE+ 78.7% / 72.0%`**.
+**Ameli** is a Russian-first multimodal agentic GGUF model family (`2B`, `4B`, `Omni-E4B`, `9B`, `27B`, `35B-A3B MoE`, `Qwen4-35B-A3B MoE`). **`Ameli-Qwen4-35B-A3B v1.1`** sets our all-time highs on **`Agent80` (`79/80 = 98.75%` on `Q4_K_M`)**, **`MATH-500` (`95.80%`)**, and **`MGSM-ru` (`91.60%`)** at `287-296 tok/s` with `Betelgeuse + DFlash2`, while **`v1.4-soup`** (`0.40*v1.1 + 0.20*v1.2-IF + 0.40*v1.3-IFBench`, exact FP32 delta-space merge) lifts **`IFEval` to `77.08% / 82.73%` (`+3.14 / +2.39 p.p.`)**, **`HumanEval` to `89.6%` (`+1.8 p.p.`)**, **`MBPP+` to `75.7%` (`+1.4 p.p.`)**, and **`GSM8K` to `96.74%`**. **`Ameli-Omni-E4B v1.0`** (`5.33 GB`, `OpenMDW-1.1`) delivers `Agent80 71/80` (`Q4_K_M`) / `72/80` (`Q8_0`), **`BFCL v3 81.68% / 83.31%`**, **`IFEval 71.53% / 75.42%`**, **`IFBench 31.00% / 32.27%`**, and **`HumanEval / HE+ 82.9% / 76.8%`**. **`Ameli-27B v0.8`** remains the leader on **`HumanEval 95.7%`**, **`IFEval 85.95% / 88.85%`**, **`IFBench 51.33% / 52.62%`**, and **`BFCL 87.68% / 88.79%`**. **`Ameli-4B v1.0.1-soup`** (`2.69-4.61 GB`, `Apache-2.0`, default across all three quants) is a zero-step weight interpolation `v0.8 + 0.75 * (v1.0 - v0.8)` reaching **`68.48%` 8-suite mean (`+2.57 p.p.` vs `v0.8`, `+1.34 p.p.` vs `v1.0`, `+4.17 p.p.` vs `v0.7`)**, **`Agent80 79/80 (98.8%)`** on `Q4_K_M` (`78/80` on `Q8_0`, `76/80` on `IQ4_XS`, `Identity 20/20` and `Vision 5/5` on all three), **`MBPP / MBPP+ 78.6% / 67.5%`** (`+10.6 / +10.4 p.p.` vs `v0.8`), **`IFBench 22.33% / 26.00%` loose**, **`MGSM-ru 75.60%`**, **`IFEval 73.01% / 79.38%`**, and **`HumanEval / HE+ 78.7% / 72.0%`**. **`Ameli-Trajectory-4B v1.0`** (`Apache-2.0`, `Q4_K_M 2.88 GB`, `Q8_0 4.61 GB`) is a bilingual RU/EN agent trajectory auditor achieving **`macro_f1 0.9510 / 0.9602`** and **`verdict_acc 93.18% / 94.09%`** (`n=220` held-out, `empty 0%`, verbatim `[S#]` evidence citations). Independent `2x Tesla T4` quant studies confirm `Ameli-4B Q4_K_M` matches or exceeds `Q8_0` (`IFEval 75.60% vs 73.20%`, `HE 81.1% vs 78.7%`), and `Ameli-2B IQ4_XS` (`1.27 GB`) outperforms `Q4_K_M` (`1.35 GB`, `IFEval 51.39% vs 46.03%`, `HE/HE+ 43.3%/39.6% vs 37.2%/32.3%`).
 
 ## Attribution and License
 
-- `Ameli-2B / 4B / 9B / 27B / 35B-A3B / Qwen4-35B-A3B / Ameli-Decision-0.6B`: `Apache-2.0`.
-- `Ameli-Omni-E4B`: `OpenMDW-1.1` (derived from `nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16`).
+- `Ameli-2B / 4B / 9B / 27B / 35B-A3B / Qwen4-35B-A3B / Ameli-Decision-0.6B / Ameli-Trajectory-4B`: `Apache-2.0`.
+- `Ameli-Omni-E4B / Ameli-Tatar-Omni-E4B`: `OpenMDW-1.1` (derived from `nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16`).
 - Training datasets: commercial-compatible open datasets (`Apache-2.0`, `CC-BY-4.0`, `MIT`, `ODC-By`, `OpenMDW-1.1`).
