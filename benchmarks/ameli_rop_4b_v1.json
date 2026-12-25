@@ -1,0 +1,45 @@
+{
+  "model": "Ameli-ROP-4B v1.0",
+  "release_wave": "W42 v2 (ordered JSON schema: checklist -> score_total -> tier)",
+  "date_utc": "2026-12-25",
+  "eval_split": "n=180 OOD disjoint industries, fictional companies, and topics (Dataset Auditor: ACCEPT)",
+  "m_base_ameli_4b_v101_q4_k_m": {
+    "mode": "rop",
+    "model": "Ameli-4B",
+    "n": 180,
+    "elapsed_sec": 216.1,
+    "json_valid_rate": 0.9667,
+    "key_recall": 0.2148,
+    "tier_match": 0.0,
+    "score_exact": 0.1333,
+    "obj_match": 0.0,
+    "checklist_acc": 0.0,
+    "arith_ok_rate": 0.0
+  },
+  "m_opt_q4_k_m": {
+    "mode": "rop",
+    "model": "Ameli-ROP-4B",
+    "n": 180,
+    "elapsed_sec": 474.3,
+    "json_valid_rate": 0.9889,
+    "key_recall": 0.9704,
+    "tier_match": 0.8333,
+    "score_exact": 0.6111,
+    "obj_match": 0.95,
+    "checklist_acc": 0.816,
+    "arith_ok_rate": 0.8
+  },
+  "m_opt_q8_0": {
+    "mode": "rop",
+    "model": "Ameli-ROP-4B",
+    "n": 180,
+    "elapsed_sec": 553.9,
+    "json_valid_rate": 0.9944,
+    "key_recall": 0.9944,
+    "tier_match": 0.8778,
+    "score_exact": 0.8111,
+    "obj_match": 0.9944,
+    "checklist_acc": 0.8958,
+    "arith_ok_rate": 0.9444
+  }
+}
