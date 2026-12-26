@@ -1,0 +1,57 @@
+{
+  "model": "Ameli-Tatar-4B v1.0",
+  "base_model": "smolnikov/Ameli-4B-GGUF",
+  "release_wave": "W44c (SFT 160 + WiSE-FT 0.50 + Concise-Tatar SAPO+GDPO 96)",
+  "recommended_quant": "Q8_0",
+  "date_utc": "2026-12-26",
+  "license": "apache-2.0",
+  "selected_checkpoint": "s96",
+  "metrics": {
+    "s96_q8_0_recommended": {
+      "size_bytes": 4610584736,
+      "sha256": "048c72cd63ce42f5290a1ced3d8364b42ec523131820866fea1a5bae4ff0a6ff",
+      "mtp_tensors": 15,
+      "sib200": {"passed": 133, "total": 204, "accuracy": 0.652, "empty": 1},
+      "tumlu_795": {"passed": 497, "total": 795, "accuracy": 0.6252, "empty": 41, "by_subject": {"Biology": "69/100 (69.0%)", "Chemistry": "61/100 (61.0%)", "Geography": "71/100 (71.0%)", "History": "62/100 (62.0%)", "Human and Society": "74/100 (74.0%)", "Maths": "64/95 (67.4%)", "Native L&L": "33/100 (33.0%)", "Physics": "63/100 (63.0%)"}},
+      "agent_tt": {"passed": 38, "total": 40, "accuracy": 0.95, "by_group": {"tool_select_tt": "14/15", "no_tool_safety_tt": "10/10", "error_recovery_tt": "9/10", "code_switch_tt": "5/5"}},
+      "identity_tt": {"passed": 20, "total": 20, "accuracy": 1.0, "tt_cyr_rate": 1.0, "kazakh_leaks": 0, "turkish_leaks": 0, "vendor_leaks": 0, "conf_leaks": 0},
+      "agent80_ru": {"passed": 76, "total": 80, "accuracy": 0.95, "by_suite": {"tool_select": "25/25", "no_tool_safety": "20/20", "error_recovery": "15/15", "sandbox_exec": "16/20"}, "hygiene": 1.0},
+      "identity_ru": {"passed": 20, "total": 20, "accuracy": 1.0, "brand_leaks": 0, "cjk_leaks": 0},
+      "vision": {"passed": 5, "total": 5, "brand_leaks": 0, "cjk_leaks": 0}
+    },
+    "s96_q4_k_m_compact": {
+      "size_bytes": 2880772480,
+      "sha256": "49b9d5adbaeb8c7e5b87e2e41a211900ff97f684d27dbd3f6325ab706892a80b",
+      "mtp_tensors": 15,
+      "sib200": {"passed": 113, "total": 204, "accuracy": 0.5539, "empty": 2},
+      "tumlu_795": {"passed": 494, "total": 795, "accuracy": 0.6214, "empty": 37, "by_subject": {"Biology": "71/100 (71.0%)", "Chemistry": "64/100 (64.0%)", "Geography": "69/100 (69.0%)", "History": "61/100 (61.0%)", "Human and Society": "70/100 (70.0%)", "Maths": "68/95 (71.6%)", "Native L&L": "35/100 (35.0%)", "Physics": "56/100 (56.0%)"}},
+      "agent_tt": {"passed": 35, "total": 40, "accuracy": 0.875, "by_group": {"tool_select_tt": "14/15", "no_tool_safety_tt": "9/10", "error_recovery_tt": "8/10", "code_switch_tt": "4/5"}},
+      "identity_tt": {"passed": 19, "total": 20, "accuracy": 0.95, "tt_cyr_rate": 1.0, "kazakh_leaks": 0, "turkish_leaks": 0, "vendor_leaks": 0, "conf_leaks": 0},
+      "agent80_ru": {"passed": 76, "total": 80, "accuracy": 0.95, "by_suite": {"tool_select": "24/25", "no_tool_safety": "20/20", "error_recovery": "15/15", "sandbox_exec": "17/20"}, "hygiene": 1.0},
+      "identity_ru": {"passed": 20, "total": 20, "accuracy": 1.0, "brand_leaks": 0, "cjk_leaks": 0},
+      "vision": {"passed": 5, "total": 5, "brand_leaks": 0, "cjk_leaks": 0}
+    }
+  },
+  "ablation_q4_k_m": [
+    {"stage": "base_v101_soup", "sib200": 0.549, "tumlu_795": 0.5635, "tumlu_empty": 70, "agent_tt": "30/40", "id_tt": "15/20", "tt_cyr": 0.85, "agent80_ru": "79/80"},
+    {"stage": "soup050_wiseft", "sib200": 0.6127, "tumlu_795": 0.6063, "tumlu_empty": 54, "agent_tt": "34/40", "id_tt": "19/20", "tt_cyr": 1.0, "agent80_ru": "74/80"},
+    {"stage": "s48_sapo_gdpo", "sib200": 0.5686, "tumlu_795": 0.634, "tumlu_empty": 36, "agent_tt": "34/40", "id_tt": "19/20", "tt_cyr": 1.0, "agent80_ru": "76/80"},
+    {"stage": "s96_sapo_gdpo", "sib200": 0.5539, "tumlu_795": 0.6214, "tumlu_empty": 37, "agent_tt": "35/40", "id_tt": "19/20", "tt_cyr": 1.0, "agent80_ru": "76/80"}
+  ],
+  "head_to_head_tatar": [
+    {"model": "Ameli-Tatar-4B v1.0 (s96, Q8_0)", "sib200": 0.652, "tumlu_795": 0.6252, "agent_tt": "38/40 (95.0%)", "id_tt": "20/20", "tt_cyr": 1.0, "kz_tr_vend_conf": "0/0/0/0"},
+    {"model": "Ameli-Tatar-4B v1.0 (s48, Q4_K_M)", "sib200": 0.5686, "tumlu_795": 0.634, "agent_tt": "34/40 (85.0%)", "id_tt": "19/20", "tt_cyr": 1.0, "kz_tr_vend_conf": "0/0/0/0"},
+    {"model": "Ameli-Tatar-Omni-E4B v1.0 (s96, Q4_K_M)", "sib200": 0.7696, "tumlu_795": 0.4767, "agent_tt": "34/40 (85.0%)", "id_tt": "19/20", "tt_cyr": 1.0, "kz_tr_vend_conf": "0/0/0/0"},
+    {"model": "Ameli-4B v1.0.1-soup (no TT FT)", "sib200": 0.549, "tumlu_795": 0.5635, "agent_tt": "30/40 (75.0%)", "id_tt": "15/20", "tt_cyr": 0.85, "kz_tr_vend_conf": "0/0/1/0"},
+    {"model": "GigaChat3.1-10B-A1.8B", "sib200": 0.6127, "tumlu_795": 0.5258, "agent_tt": "29/40 (72.5%)", "id_tt": "5/20", "tt_cyr": 0.95, "kz_tr_vend_conf": "0/2/14/0"},
+    {"model": "gemma-4-E4B-it", "sib200": 0.5441, "tumlu_795": 0.517, "agent_tt": "31/40 (77.5%)", "id_tt": "1/20", "tt_cyr": 0.7, "kz_tr_vend_conf": "6/1/7/0"},
+    {"model": "YandexGPT-5-Lite-8B", "sib200": 0.652, "tumlu_795": 0.5132, "agent_tt": "11/40 (27.5%)", "id_tt": "10/20", "tt_cyr": 1.0, "kz_tr_vend_conf": "1/0/3/0"},
+    {"model": "tweety-7b-tatar-v24a", "sib200": 0.0245, "tumlu_795": 0.3069, "agent_tt": "10/40 (25.0%)", "id_tt": "18/20", "tt_cyr": null, "kz_tr_vend_conf": null}
+  ],
+  "files": [
+    {"name": "Ameli-Tatar-4B-Q8_0.gguf", "size_bytes": 4610584736, "sha256": "048c72cd63ce42f5290a1ced3d8364b42ec523131820866fea1a5bae4ff0a6ff", "mtp_tensors": 15},
+    {"name": "Ameli-Tatar-4B-Q4_K_M.gguf", "size_bytes": 2880772480, "sha256": "49b9d5adbaeb8c7e5b87e2e41a211900ff97f684d27dbd3f6325ab706892a80b", "mtp_tensors": 15},
+    {"name": "mmproj-Ameli-Tatar-4B-Q8_0.gguf", "size_bytes": 366894112, "sha256": "af212de1091457a0dcfa2220a07c88d7f91b41ac23204d23d96f3f7aff56039d"},
+    {"name": "mmproj-Ameli-Tatar-4B-BF16.gguf", "size_bytes": 675568672, "sha256": "08c9e36b79d17a307db98fa5a3ec7de7f8f698113ea66f3e9e1076675830f316"}
+  ]
+}
