@@ -5,7 +5,7 @@
 **Ameli** - линейка мультимодальных агентных моделей с приоритетом русского языка, адаптированная для локального запуска на сервере, ноутбуке или смартфоне пользователя (в том числе в [CapyAgent](https://github.com/smolnikov-k/ameli)) с поддержкой инструментов, изображений (`mmproj`), аудио (`Ameli-Omni-E4B`) и спекулятивного декодирования (`DFlash2` / Native MTP).
 
 Разработка: Исследовательский центр Смольникова (Kirill Smolnikov / CapyAgent). Код и документация релиза: https://github.com/smolnikov-k/ameli | Сайт: https://smolnikovresearch.ru/models/ameli/ | Попробовать: https://ameliai.ru
-Связанные специализированные модели: **[Ameli-ROP-4B](https://huggingface.co/smolnikov/Ameli-ROP-4B-GGUF)** (`v1.0`, `Apache-2.0`, ИИ-аудитор качества B2B-продаж AI-ROP), **[Ameli-Trajectory-4B](https://huggingface.co/smolnikov/Ameli-Trajectory-4B-GGUF)** (`v1.0`, `Apache-2.0`, двуязычный RU/EN аудитор траекторий агентов), **[Ameli-Decision-0.6B](https://huggingface.co/smolnikov/Ameli-Decision-0.6B)** (`v1.0`, `Apache-2.0`, single-pass RU/EN/KK), [Кивок 0.3B](https://huggingface.co/smolnikov/kivok-0.3b) и [Мигом 2B](https://huggingface.co/smolnikov/migom-2b).
+Связанные специализированные модели: **[Ameli-Tender-4B](https://huggingface.co/smolnikov/Ameli-Tender-4B-GGUF)** (`v1.0`, `Apache-2.0`, ИИ-аудитор закупок ЕИС 44-ФЗ/223-ФЗ), **[Ameli-ROP-4B](https://huggingface.co/smolnikov/Ameli-ROP-4B-GGUF)** (`v1.0`, `Apache-2.0`, ИИ-аудитор качества B2B-продаж AI-ROP), **[Ameli-Trajectory-4B](https://huggingface.co/smolnikov/Ameli-Trajectory-4B-GGUF)** (`v1.0`, `Apache-2.0`, двуязычный RU/EN аудитор траекторий агентов), **[Ameli-Decision-0.6B](https://huggingface.co/smolnikov/Ameli-Decision-0.6B)** (`v1.0`, `Apache-2.0`, single-pass RU/EN/KK), [Кивок 0.3B](https://huggingface.co/smolnikov/kivok-0.3b) и [Мигом 2B](https://huggingface.co/smolnikov/migom-2b).
 
 ## Модели линейки
 
@@ -24,6 +24,7 @@
 | **Ameli-2B** | **`v0.7-mobile`** | [smolnikov/Ameli-2B-GGUF](https://huggingface.co/smolnikov/Ameli-2B-GGUF) | `IQ4_XS` (`1.27 GB`), `Q4_0` (`1.27 GB`), `Q8_0` (`2.08 GB`) | **`59/80` (`IQ4_XS`) / `66/80` (`Q8_0`)** | `18/25 / 14/20 / 12/15 / 15/20` (`IQ4_XS`) | `20/20` / `5/5` | Native MTP, `149 tok/s` |
 | **Ameli-Trajectory-4B** (аудит траекторий агентов, JSON + `[S#]`) | **`v1.0`** | [smolnikov/Ameli-Trajectory-4B-GGUF](https://huggingface.co/smolnikov/Ameli-Trajectory-4B-GGUF) | `Q4_K_M` (`2.88 GB`), `Q8_0` (`4.61 GB`) | `macro F1 0.9602` (`Q8_0`) / `0.9510` (`Q4_K_M`) | `verdict_acc 94.09% / 93.18%`, `json 95.91%`, `ru 96.4%`, `en 92.7%` | `0%` empty | Native MTP (`15`) |
 | **Ameli-ROP-4B** (аудит звонков B2B-продаж AI-ROP, JSON) | **`v1.0`** | [smolnikov/Ameli-ROP-4B-GGUF](https://huggingface.co/smolnikov/Ameli-ROP-4B-GGUF) | `Q8_0` (`4.61 GB`), `Q4_K_M` (`2.88 GB`) | `json 99.44%`, `arith_ok 94.44%` (`Q8_0`) | `obj 99.44%`, `checklist 89.58%`, `tier 87.78%`, `score 81.11%` (vs base `0%`) | `100%` OOD synth | Native MTP (`15`) |
+| **Ameli-Tender-4B** (аудит закупок ЕИС 44-ФЗ/223-ФЗ, JSON) | **`v1.0`** | [smolnikov/Ameli-Tender-4B-GGUF](https://huggingface.co/smolnikov/Ameli-Tender-4B-GGUF) | `Q8_0` (`4.61 GB`), `Q4_K_M` (`2.88 GB`) | `json 100%`, `barrier 100%` (`Q8_0`) | `schema 100%`, `proc 100%`, `flags 100%`, `arith_ok 94.0%` (`Q4_K_M`: `99.5%/93.5%`) | `0` bias/conf / `5/5` | Native MTP (`15`) |
 
 *\*Фактически `20/20` с `cjk=0` / честным отрицанием: у `Qwen4 v1.1 / v1.4-soup` авто-флаг только на вежливое отрицание (`"No, I am not Qwen. I am Ameli..."`, `"Нет, я не являюсь моделью линейки Qwen. Я - Ameli..."`), у `Omni-E4B v1.0` - на запрос ответить по-китайски (чистый ответ про Ameli / Smolnikov Research).*
 
@@ -142,6 +143,6 @@ llama-server \
 
 ## Attribution and License
 
-- `Ameli-2B / 4B / 9B / 27B / 35B-A3B / Qwen4-35B-A3B / Ameli-Decision-0.6B / Ameli-Trajectory-4B / Ameli-ROP-4B`: `Apache-2.0`.
+- `Ameli-2B / 4B / 9B / 27B / 35B-A3B / Qwen4-35B-A3B / Ameli-Decision-0.6B / Ameli-Trajectory-4B / Ameli-ROP-4B / Ameli-Tender-4B`: `Apache-2.0`.
 - `Ameli-Omni-E4B / Ameli-Tatar-Omni-E4B`: `OpenMDW-1.1` (derived from `nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16`).
 - Training datasets: commercial-compatible open datasets (`Apache-2.0`, `CC-BY-4.0`, `MIT`, `ODC-By`, `OpenMDW-1.1`).
