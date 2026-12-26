@@ -75,6 +75,38 @@
         "avg_reasoning_chars": 1433.5,
         "avg_completion_tokens": 619.3
       }
+    },
+    "q4_k_m": {
+      "wave": "lane2_w7",
+      "elapsed_sec": 15122.9,
+      "summary_sha256": "f976cc31dcae5867c8cb3cbec2955d2c0330c89faf04054785ba9a2cf4938627",
+      "ifeval": {
+        "prompt_level_strict_acc": 0.7097966728280961,
+        "prompt_level_loose_acc": 0.7375231053604436,
+        "inst_level_strict_acc": 0.7793764988009593,
+        "inst_level_loose_acc": 0.802158273381295,
+        "empty_content": 17,
+        "raw_think_in_content": 0
+      },
+      "ifbench": {
+        "prompt_level_strict_acc": 0.2367,
+        "prompt_level_loose_acc": 0.26,
+        "inst_level_strict_acc": 0.2471,
+        "inst_level_loose_acc": 0.2762,
+        "empty_content": 55,
+        "truncated_length": 80,
+        "raw_think_in_content": 1,
+        "avg_reasoning_chars": 5820.2,
+        "avg_completion_tokens": 2583.2
+      },
+      "humaneval_plus": {
+        "base_pass_at_1": 0.756,
+        "plus_pass_at_1": 0.726,
+        "empty_content": 8,
+        "truncated_length": 8,
+        "avg_reasoning_chars": 1286.1,
+        "avg_completion_tokens": 562.5
+      }
     }
   }
 }
