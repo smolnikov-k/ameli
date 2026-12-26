@@ -119,5 +119,40 @@
       "size_bytes": 675568672,
       "sha256": "52d5ba37bb54752b51d5fc3da219f2dde7466b7c5c456c353bd974a872e74fd1"
     }
-  ]
+  ],
+  "general_retention_kaggle": {
+    "wave": "lane2_w5",
+    "hardware": "Kaggle 2x Tesla T4 (0 CU)",
+    "elapsed_sec": 13464.9,
+    "summary_sha256": "c14b7fc4a67d05f12c07989dc289523662c39412bfe8673ef914cc9b01390f2d",
+    "q4_k_m": {
+      "ifeval": {
+        "prompt_level_strict_acc": 0.6968576709796673,
+        "prompt_level_loose_acc": 0.7245841035120147,
+        "inst_level_strict_acc": 0.7769784172661871,
+        "inst_level_loose_acc": 0.7985611510791367,
+        "empty_content": 9,
+        "raw_think_in_content": 0
+      },
+      "ifbench": {
+        "prompt_level_strict_acc": 0.2067,
+        "prompt_level_loose_acc": 0.2433,
+        "inst_level_strict_acc": 0.2297,
+        "inst_level_loose_acc": 0.2703,
+        "empty_content": 38,
+        "truncated_length": 56,
+        "raw_think_in_content": 1,
+        "avg_reasoning_chars": 4064.6,
+        "avg_completion_tokens": 1840.8
+      },
+      "humaneval_plus": {
+        "base_pass_at_1": 0.78,
+        "plus_pass_at_1": 0.726,
+        "empty_content": 5,
+        "truncated_length": 5,
+        "avg_reasoning_chars": 1320.3,
+        "avg_completion_tokens": 586.5
+      }
+    }
+  }
 }

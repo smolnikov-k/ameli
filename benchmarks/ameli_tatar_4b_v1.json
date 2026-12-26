@@ -53,5 +53,70 @@
     {"name": "Ameli-Tatar-4B-Q4_K_M.gguf", "size_bytes": 2880772480, "sha256": "49b9d5adbaeb8c7e5b87e2e41a211900ff97f684d27dbd3f6325ab706892a80b", "mtp_tensors": 15},
     {"name": "mmproj-Ameli-Tatar-4B-Q8_0.gguf", "size_bytes": 366894112, "sha256": "af212de1091457a0dcfa2220a07c88d7f91b41ac23204d23d96f3f7aff56039d"},
     {"name": "mmproj-Ameli-Tatar-4B-BF16.gguf", "size_bytes": 675568672, "sha256": "08c9e36b79d17a307db98fa5a3ec7de7f8f698113ea66f3e9e1076675830f316"}
-  ]
+  ],
+  "general_retention_kaggle": {
+    "hardware": "Kaggle 2x Tesla T4 (0 CU)",
+    "q8_0_w5": {
+      "elapsed_sec": 13464.9,
+      "summary_sha256": "c14b7fc4a67d05f12c07989dc289523662c39412bfe8673ef914cc9b01390f2d",
+      "ifeval": {
+        "prompt_level_strict_acc": 0.7356746765249538,
+        "prompt_level_loose_acc": 0.7634011090573013,
+        "inst_level_strict_acc": 0.7997601918465228,
+        "inst_level_loose_acc": 0.8225419664268585,
+        "empty_content": 14,
+        "raw_think_in_content": 0
+      },
+      "ifbench": {
+        "prompt_level_strict_acc": 0.22,
+        "prompt_level_loose_acc": 0.2467,
+        "inst_level_strict_acc": 0.2267,
+        "inst_level_loose_acc": 0.2587,
+        "empty_content": 43,
+        "truncated_length": 68,
+        "raw_think_in_content": 0,
+        "avg_reasoning_chars": 4774.1,
+        "avg_completion_tokens": 2140.3
+      },
+      "humaneval_plus": {
+        "base_pass_at_1": 0.78,
+        "plus_pass_at_1": 0.732,
+        "empty_content": 4,
+        "truncated_length": 4,
+        "avg_reasoning_chars": 790.2,
+        "avg_completion_tokens": 422.7
+      }
+    },
+    "q4_k_m_w6": {
+      "elapsed_sec": 15922.6,
+      "summary_sha256": "003216ba2a943a68a808a908026ae79daaf9a978036f054f2ce68ab9b600b9df",
+      "ifeval": {
+        "prompt_level_strict_acc": 0.7190388170055453,
+        "prompt_level_loose_acc": 0.7467652495378928,
+        "inst_level_strict_acc": 0.790167865707434,
+        "inst_level_loose_acc": 0.8117505995203836,
+        "empty_content": 11,
+        "raw_think_in_content": 0
+      },
+      "ifbench": {
+        "prompt_level_strict_acc": 0.2133,
+        "prompt_level_loose_acc": 0.2333,
+        "inst_level_strict_acc": 0.2209,
+        "inst_level_loose_acc": 0.2471,
+        "empty_content": 37,
+        "truncated_length": 69,
+        "raw_think_in_content": 0,
+        "avg_reasoning_chars": 4117.8,
+        "avg_completion_tokens": 2186.5
+      },
+      "humaneval_plus": {
+        "base_pass_at_1": 0.756,
+        "plus_pass_at_1": 0.713,
+        "empty_content": 4,
+        "truncated_length": 4,
+        "avg_reasoning_chars": 843.8,
+        "avg_completion_tokens": 456.2
+      }
+    }
+  }
 }

@@ -41,5 +41,40 @@
     "obj_match": 0.9944,
     "checklist_acc": 0.8958,
     "arith_ok_rate": 0.9444
+  },
+  "general_retention_kaggle": {
+    "wave": "lane2_w6",
+    "hardware": "Kaggle 2x Tesla T4 (0 CU)",
+    "elapsed_sec": 15922.6,
+    "summary_sha256": "003216ba2a943a68a808a908026ae79daaf9a978036f054f2ce68ab9b600b9df",
+    "q8_0": {
+      "ifeval": {
+        "prompt_level_strict_acc": 0.7523105360443623,
+        "prompt_level_loose_acc": 0.7818853974121996,
+        "inst_level_strict_acc": 0.8081534772182254,
+        "inst_level_loose_acc": 0.8309352517985612,
+        "empty_content": 15,
+        "raw_think_in_content": 0
+      },
+      "ifbench": {
+        "prompt_level_strict_acc": 0.26,
+        "prompt_level_loose_acc": 0.29,
+        "inst_level_strict_acc": 0.2733,
+        "inst_level_loose_acc": 0.3081,
+        "empty_content": 53,
+        "truncated_length": 79,
+        "raw_think_in_content": 0,
+        "avg_reasoning_chars": 5631.0,
+        "avg_completion_tokens": 2519.0
+      },
+      "humaneval_plus": {
+        "base_pass_at_1": 0.78,
+        "plus_pass_at_1": 0.732,
+        "empty_content": 8,
+        "truncated_length": 9,
+        "avg_reasoning_chars": 1433.5,
+        "avg_completion_tokens": 619.3
+      }
+    }
   }
 }
