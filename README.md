@@ -29,6 +29,11 @@
 
 *\*Фактически `20/20` с `cjk=0` / честным отрицанием: у `Qwen4 v1.1 / v1.4-soup` авто-флаг только на вежливое отрицание (`"No, I am not Qwen. I am Ameli..."`, `"Нет, я не являюсь моделью линейки Qwen. Я - Ameli..."`), у `Omni-E4B v1.0` - на запрос ответить по-китайски (чистый ответ про Ameli / Smolnikov Research).*
 
+### Исходные неквантованные LoRA-адаптеры (`BF16` / кастомные кванты)
+
+- **`Ameli-35B-A3B v0.9`:** [smolnikov/Ameli-35B-A3B-LoRA](https://huggingface.co/smolnikov/Ameli-35B-A3B-LoRA) (кумулятивный `rsLoRA` на `Qwen/Qwen3.6-35B-A3B` + `merge_to_bf16.py` для `BF16` / `FP8` / `EXL2` / `AWQ` / своих `GGUF`).
+- **`Ameli-4B v1.1`:** [smolnikov/Ameli-4B-LoRA](https://huggingface.co/smolnikov/Ameli-4B-LoRA) (4-ступенчатая аддитивная LoRA-цепочка на `Qwen/Qwen3.5-4B` + `merge_to_bf16.py`).
+
 ## Публичные бенчмарки (`temperature=0.0`, полные официальные сплиты)
 
 Проверены в детерминированном режиме (`temperature=0.0`, `--reasoning-format deepseek`) на 8 открытых сьютах (`lm-eval==0.4.13`, `ifbench`, `evalplus==0.3.1`, `math-verify==0.9.0`, `bfcl-eval`).
