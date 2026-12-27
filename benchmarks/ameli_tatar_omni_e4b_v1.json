@@ -245,5 +245,71 @@
       "passed": 5,
       "total": 5
     }
+  },
+  "kaggle_lane2_w8_general_retention_q4_k_m": {
+    "wave": "W8",
+    "hardware": "2x Tesla T4 (0 CU, llama.cpp b12847, temperature=0.0, --reasoning-format deepseek)",
+    "source_summary_sha256": "a9a747657a8d6ac67f5cc6910804dae6e0aa50f6f5bd0ab55f822fb228724931",
+    "ifbench_empty_content_audited_exact": 59,
+    "elapsed_sec": 22306.5,
+    "suites": {
+      "humaneval": {
+        "dataset": "evalplus/humanevalplus",
+        "harness": "evalplus==0.3.1",
+        "max_tokens": 4096,
+        "n_tasks": 164,
+        "elapsed_sec": 1993.0,
+        "base_pass_at_1": 0.866,
+        "plus_pass_at_1": 0.823,
+        "empty_content": 4,
+        "truncated_length": 4,
+        "avg_reasoning_chars": 2674.1,
+        "avg_completion_tokens": 1031.2,
+        "returncode": 0
+      },
+      "ifbench": {
+        "dataset": "allenai/IFBench_test",
+        "harness": "ifbench (official AllenAI Apache-2.0)",
+        "max_tokens": 8192,
+        "n_samples": 300,
+        "n_instructions": 344,
+        "elapsed_sec": 10353.3,
+        "prompt_level_strict_acc": 0.3067,
+        "prompt_level_loose_acc": 0.34,
+        "inst_level_strict_acc": 0.3285,
+        "inst_level_loose_acc": 0.3576,
+        "empty_content": 59,
+        "truncated_length": 76,
+        "raw_think_in_content": 0,
+        "avg_reasoning_chars": 6994.4,
+        "avg_completion_tokens": 2510.7
+      },
+      "ifeval": {
+        "dataset": "google/IFEval",
+        "harness": "lm-eval==0.4.13",
+        "max_tokens": 8192,
+        "n_samples": 541,
+        "elapsed_sec": 9614.4,
+        "prompt_level_strict_acc": 0.7393715341959335,
+        "prompt_level_loose_acc": 0.7615526802218114,
+        "inst_level_strict_acc": 0.7793764988009593,
+        "inst_level_loose_acc": 0.7997601918465228,
+        "empty_content": 37,
+        "raw_think_in_content": 0,
+        "result_file": "/kaggle/working/eval_Ameli-Tatar-Omni-E4B-Q4_K_M/ifeval/Ameli-Tatar-Omni-E4B-Q4_K_M/results_2026-12-27T01-31-56.934454.json"
+      }
+    },
+    "delta_vs_base_ameli_omni_e4b_q4_k_m": {
+      "ifeval_prompt_strict_pp": 2.59,
+      "ifeval_inst_strict_pp": 3.12,
+      "ifeval_empty_delta": -21,
+      "ifbench_prompt_strict_pp": 4.34,
+      "ifbench_inst_strict_pp": 4.94,
+      "ifbench_empty_delta": -19,
+      "ifbench_avg_rc_pct": -29.8,
+      "humaneval_base_pp": -1.2,
+      "humaneval_plus_pp": 0.6,
+      "humaneval_empty_delta": -4
+    }
   }
 }

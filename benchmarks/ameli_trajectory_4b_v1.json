@@ -1,0 +1,108 @@
+{
+  "model": "Ameli-Trajectory-4B v1.0",
+  "date_utc": "2026-12-27",
+  "license": "Apache-2.0",
+  "heldout_trajectory_eval_n220": {
+    "baseline_ameli_4b_v101_soup": {
+      "macro_f1": 0.3316,
+      "verdict_acc": 0.2318,
+      "json_valid": 0.95,
+      "verbatim_any_quote": 0.8818,
+      "ru_acc": 0.2613,
+      "en_acc": 0.2018,
+      "empty_rate": 0.0
+    },
+    "Q4_K_M_2_88_gb": {
+      "macro_f1": 0.951,
+      "verdict_acc": 0.9318,
+      "json_valid": 0.9591,
+      "verbatim_any_quote": 0.9545,
+      "ru_acc": 0.964,
+      "en_acc": 0.8991,
+      "empty_rate": 0.0
+    },
+    "Q8_0_4_61_gb": {
+      "macro_f1": 0.9602,
+      "verdict_acc": 0.9409,
+      "json_valid": 0.9591,
+      "verbatim_any_quote": 0.9545,
+      "ru_acc": 0.955,
+      "en_acc": 0.9266,
+      "empty_rate": 0.0,
+      "per_class_f1": {
+        "pass": 0.9268,
+        "fail_incomplete": 0.9663,
+        "fail_violation": 0.9425,
+        "fail_hallucination": 0.9885,
+        "fail_loop": 0.9767
+      }
+    }
+  },
+  "kaggle_lane2_general_retention_q4_k_m_ref": {
+    "ifeval_prompt_strict": 0.6969,
+    "ifeval_inst_strict": 0.777,
+    "ifeval_empty": 12,
+    "ifbench_prompt_strict": 0.24,
+    "ifbench_inst_strict": 0.2529,
+    "ifbench_empty": 26,
+    "ifbench_trunc": 52,
+    "ifbench_avg_rc": 3123,
+    "humaneval_base": 0.768,
+    "humaneval_plus": 0.732,
+    "humaneval_empty": 5
+  },
+  "kaggle_lane2_w8_general_retention_q8_0": {
+    "wave": "W8",
+    "hardware": "2x Tesla T4 (0 CU, llama.cpp b12847, temperature=0.0, --reasoning-format deepseek)",
+    "source_summary_sha256": "a9a747657a8d6ac67f5cc6910804dae6e0aa50f6f5bd0ab55f822fb228724931",
+    "ifbench_empty_content_audited_exact": 36,
+    "elapsed_sec": 22306.5,
+    "suites": {
+      "ifeval": {
+        "dataset": "google/IFEval",
+        "harness": "lm-eval==0.4.13",
+        "max_tokens": 8192,
+        "n_samples": 541,
+        "elapsed_sec": 5716.0,
+        "prompt_level_strict_acc": 0.7079482439926063,
+        "prompt_level_loose_acc": 0.7319778188539742,
+        "inst_level_strict_acc": 0.7793764988009593,
+        "inst_level_loose_acc": 0.8033573141486811,
+        "empty_content": 13,
+        "raw_think_in_content": 0,
+        "result_file": "/kaggle/working/eval_Ameli-Trajectory-4B-Q8_0/ifeval/Ameli-Trajectory-4B-Q8_0/results_2026-12-26T20-59-26.696852.json"
+      },
+      "ifbench": {
+        "dataset": "allenai/IFBench_test",
+        "harness": "ifbench (official AllenAI Apache-2.0)",
+        "max_tokens": 8192,
+        "n_samples": 300,
+        "n_instructions": 344,
+        "elapsed_sec": 7892.7,
+        "prompt_level_strict_acc": 0.1867,
+        "prompt_level_loose_acc": 0.2067,
+        "inst_level_strict_acc": 0.2238,
+        "inst_level_loose_acc": 0.2471,
+        "empty_content": 36,
+        "truncated_length": 66,
+        "raw_think_in_content": 0,
+        "avg_reasoning_chars": 4302.7,
+        "avg_completion_tokens": 2062.1
+      },
+      "humaneval": {
+        "dataset": "evalplus/humanevalplus",
+        "harness": "evalplus==0.3.1",
+        "max_tokens": 4096,
+        "n_tasks": 164,
+        "elapsed_sec": 1237.0,
+        "base_pass_at_1": 0.756,
+        "plus_pass_at_1": 0.738,
+        "empty_content": 12,
+        "truncated_length": 13,
+        "avg_reasoning_chars": 1504.5,
+        "avg_completion_tokens": 632.1,
+        "returncode": 0
+      }
+    }
+  }
+}
